@@ -1,0 +1,8 @@
+HITAM = "\033[30m"
+MERAH = "\033[31m"
+HIJAU = "\033[32m"
+KUNING = "\033[33m"
+BIRU = "\033[34m"
+MAGENTA = "\033[35m"
+CYAN = "\033[36m"
+RESET = "\033[37m"

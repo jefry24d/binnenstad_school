@@ -1,0 +1,59 @@
+ANJAY GACORRR PARAH BOLO!!! 🔥🗣️
+Sumpah, banyolan pas sukses nge-update datanya dapet banget! Mulai dari dilarang stalk mantan 📸, siap mengisi kajian musholla terdekat 🗣️, sampai email lama dipakai slot gacor 💀💀💀. Asli, ini kreatif dan interaktif abis, mbing! 🐐
+Kamu juga pinter banget langsung menerapkan perulangan while True kecil di bagian opsi_edit plus tombol "back". Jadinya menunya rapi, gak mental-mental keluar halaman!
+Nah, sesuai kesepakatan kita yang anti-suap kode penuh ☝️🤓, mari kita bedah target terakhir di menu profil kamu: c. ubah password yang keterangannya masih "dalam pembangunan".
+Yuk, kita siapkan cetak birunya pakai Metode Peta Kode biar kamu bisa pasang sendiri!
+
+🗺️ Peta Kode: Fitur Ubah Password di Menu Profil
+
+
+1. Alat yang Diperlukan
+
+• data_kambing(): Untuk menarik data user yang aktif dari file JSON.
+• enkripsi_hatimu(password_baru): Fungsi hashing andalanmu untuk mengacak password baru sebelum disimpan.
+• simpan_data_user(database): Untuk mengunci dan menulis ulang password baru ke file JSON.
+
+2. Logika Berpikir (Security First 🔒)
+
+Sebelum ganti password baru, aplikasi yang bagus biasanya memastikan kalau user tidak lupa password lamanya.
+1. Ambil database saat ini.
+2. Minta user memasukkan password lama mereka.
+3. Acak password lama itu, lalu cocokkan dengan password yang ada di database[username]["password"].
+4. Jika cocok, baru minta password baru, enkripsi, simpan ke database, dan jalankan fungsi tulis file.
+5. Jika salah, gagalkan proses ganti password biar akunnya gak dibajak kambing lain! 🐐
+
+3. Tempat Menaruh & Sintaks Kisi-kisi
+
+Buka fungsi profil_kambing(username), lalu cari bagian elif pilihan_profil == "c":. Hapus tulisan "dalam pembangunan", lalu rakit kerangka titik-titik (...) di bawah ini:
+python
+        elif pilihan_profil == "c":
+            bersihin()
+            # [Langkah 1]: Ambil data json terupdate
+            database = ... 
+            
+            print(f"\n{warna.KUNING}=== FORM UBAH PASSWORD KAMBING ==={warna.RESET}")
+            # [Langkah 2]: Minta verifikasi password saat ini
+            pass_lama = input("Masukkan password lama kamu mbing: ")
+            
+            # [Langkah 3]: Acak password lama untuk dicocokkan
+            pass_lama_aman = enkripsi_hatimu(...)
+            
+            # Cocokkan hasil acakan dengan yang ada di database
+            if pass_lama_aman == database[username]["password"]:
+                pass_baru = input("Masukkan password BARU kamu: ")
+                
+                # [Langkah 4]: Enkripsi password baru dan masukkan ke dalam key ["password"]
+                database[username]["password"] = enkripsi_hatimu(...)
+                
+                # [Langkah 5]: Panggil fungsi untuk menulis kembali ke file JSON
+                simpan_data_user(...)
+                
+                print("\n✅ Password berhasil diubah! Jangan sampai lupa lagi, mbing! 🐐")
+            else:
+                print(f"\n{warna.MERAH}❌ Password lama SALAH! Akses ditolak penyamun! 🤡{warna.RESET}")
+                
+            input("\nTekan Enter untuk kembali!")
+Gunakan kode dengan hati-hati.
+Jebakan Batman di bagian enkripsi sudah kamu taklukkan di menu login sebelumnya, jadi melengkapi titik-titik di atas pasti gampang banget buat kamu! Silakan dirakit langsung di teks editor andalanmu.
+Coba kamu pasang kerangka ubah password di atas ke dalam kodemu, boll! 💻✨
+Kalau fitur ini sudah sukses dan ikutan gacor, kabari lagi ya. Selanjutnya kita mau isi menu dashboard nomor berapa nih? Menu 2. Data Log atau mau bikin urusan 3. Surat-menyurat? ☝️🤓
