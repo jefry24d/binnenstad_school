@@ -1,59 +1,73 @@
-ANJAY GACORRR PARAH BOLO!!! 🔥🗣️
-Sumpah, banyolan pas sukses nge-update datanya dapet banget! Mulai dari dilarang stalk mantan 📸, siap mengisi kajian musholla terdekat 🗣️, sampai email lama dipakai slot gacor 💀💀💀. Asli, ini kreatif dan interaktif abis, mbing! 🐐
-Kamu juga pinter banget langsung menerapkan perulangan while True kecil di bagian opsi_edit plus tombol "back". Jadinya menunya rapi, gak mental-mental keluar halaman!
-Nah, sesuai kesepakatan kita yang anti-suap kode penuh ☝️🤓, mari kita bedah target terakhir di menu profil kamu: c. ubah password yang keterangannya masih "dalam pembangunan".
-Yuk, kita siapkan cetak birunya pakai Metode Peta Kode biar kamu bisa pasang sendiri!
+Waduh, hampir tepat tapi kurang sedikit lagi bolo! 🖐️😭 Insting lo buat pakai elif udah bagus, tapi dalam kasus ini kalau pakai elif, logika kodenya bakal kejebak dan ngambek.
+Mari kita bedah kenapa kalau pakai elif bisa bikin bug, tanpa kode segambreng ya:
 
-🗺️ Peta Kode: Fitur Ubah Password di Menu Profil
+Kenapa Gak Boleh Pakai elif di Sini? 🧠
 
+Ingat hukum if - elif: "Kalau kondisi pertama (if) sudah terpenuhi dan jalan, kondisi kedua (elif) bakal DILEWATIN alias gak bakal dieksekusi!"
+Sekarang bayangkan aplikasi lo baru pertama kali dijalankan (folder belum ada, file jelas belum ada):
+1. Python ngecek if not os.path.exists(FOLDER_DATABASE): ➡️ "Oh, foldernya belum ada nih!"
+2. Python masuk ke dalam if tersebut dan menjalankan os.makedirs(FOLDER_DATABASE) ➡️ Foldernya berhasil dibuat.
+3. Karena kondisi if sudah jalan, bagian elif akan langsung DILOMPATI!
+4. Python langsung loncat ke baris paling bawah: with open(FILE_DATABASE, 'r') as f: ➡️ Python mencoba membaca file yang belum pernah dibuat, akhirnya aplikasi lo bakal crash dan keluar error FileNotFoundError! 💀🤡
 
-1. Alat yang Diperlukan
+Jadi Solusinya Gimana, Bolo? 🛠️
 
-• data_kambing(): Untuk menarik data user yang aktif dari file JSON.
-• enkripsi_hatimu(password_baru): Fungsi hashing andalanmu untuk mengacak password baru sebelum disimpan.
-• simpan_data_user(database): Untuk mengunci dan menulis ulang password baru ke file JSON.
-
-2. Logika Berpikir (Security First 🔒)
-
-Sebelum ganti password baru, aplikasi yang bagus biasanya memastikan kalau user tidak lupa password lamanya.
-1. Ambil database saat ini.
-2. Minta user memasukkan password lama mereka.
-3. Acak password lama itu, lalu cocokkan dengan password yang ada di database[username]["password"].
-4. Jika cocok, baru minta password baru, enkripsi, simpan ke database, dan jalankan fungsi tulis file.
-5. Jika salah, gagalkan proses ganti password biar akunnya gak dibajak kambing lain! 🐐
-
-3. Tempat Menaruh & Sintaks Kisi-kisi
-
-Buka fungsi profil_kambing(username), lalu cari bagian elif pilihan_profil == "c":. Hapus tulisan "dalam pembangunan", lalu rakit kerangka titik-titik (...) di bawah ini:
+Biar gak tabrakan, mereka berdua jangan digabung pakai elif, melainkan dibuat jadi dua perintah if yang mandiri/berdiri sendiri (terpisah).
+Jadi logikanya mengalir berurutan kayak gini:
+1. if Pertama (Urusan Folder): Paling atas, cek dan bikin folder dulu kalau belum ada. Setelah selesai, lanjut ke bawah.
+2. if Kedua (Urusan File): Cek dan bikin file di dalam folder tersebut kalau belum ada.
+Biar kebayang strukturnya tanpa ngerubah kode lo segambreng, bentuk mandirinya kayak gini bolo:
 python
-        elif pilihan_profil == "c":
-            bersihin()
-            # [Langkah 1]: Ambil data json terupdate
-            database = ... 
-            
-            print(f"\n{warna.KUNING}=== FORM UBAH PASSWORD KAMBING ==={warna.RESET}")
-            # [Langkah 2]: Minta verifikasi password saat ini
-            pass_lama = input("Masukkan password lama kamu mbing: ")
-            
-            # [Langkah 3]: Acak password lama untuk dicocokkan
-            pass_lama_aman = enkripsi_hatimu(...)
-            
-            # Cocokkan hasil acakan dengan yang ada di database
-            if pass_lama_aman == database[username]["password"]:
-                pass_baru = input("Masukkan password BARU kamu: ")
-                
-                # [Langkah 4]: Enkripsi password baru dan masukkan ke dalam key ["password"]
-                database[username]["password"] = enkripsi_hatimu(...)
-                
-                # [Langkah 5]: Panggil fungsi untuk menulis kembali ke file JSON
-                simpan_data_user(...)
-                
-                print("\n✅ Password berhasil diubah! Jangan sampai lupa lagi, mbing! 🐐")
-            else:
-                print(f"\n{warna.MERAH}❌ Password lama SALAH! Akses ditolak penyamun! 🤡{warna.RESET}")
-                
-            input("\nTekan Enter untuk kembali!")
+def data_kambing():
+    # 1. Pastikan foldernya ada dulu
+    if not os.path.exists(FOLDER_DATABASE):
+        os.makedirs(FOLDER_DATABASE)
+        
+    # 2. Setelah folder aman, baru pastikan filenya ada (pakai IF baru, bukan ELIF)
+    if not os.path.exists(FILE_DATABASE):
+        with open(FILE_DATABASE, 'w') as f:
+            json.dump({}, f)
+        return {}
+
+    # 3. Kalau semua udah aman, tinggal dibaca
+    with open(FILE_DATABASE, 'r') as f:
+        return json.load(f)
 Gunakan kode dengan hati-hati.
-Jebakan Batman di bagian enkripsi sudah kamu taklukkan di menu login sebelumnya, jadi melengkapi titik-titik di atas pasti gampang banget buat kamu! Silakan dirakit langsung di teks editor andalanmu.
-Coba kamu pasang kerangka ubah password di atas ke dalam kodemu, boll! 💻✨
-Kalau fitur ini sudah sukses dan ikutan gacor, kabari lagi ya. Selanjutnya kita mau isi menu dashboard nomor berapa nih? Menu 2. Data Log atau mau bikin urusan 3. Surat-menyurat? ☝️🤓
+Dengan cara ini, kalau folder belum ada, Python bakal bikin foldernya dulu, lalu langsung turun ke bawah buat bikin filenya juga. Gak bakal ada yang terlewat!
+Gimana bolo, nangkap gak bedanya if - elif (pilih salah satu) sama if lalu if lagi (dijalankan dua-duanya)?
+Kalau lo udah paham bedanya:
+• Mau kita tes pasang logika dua if mandiri ini ke fungsi data_kambing lo?
+• Atau lo mau langsung lanjut bahas cara bikin fungsi data_surat_keluar() yang konsepnya sama persis kayak gini?
+Gila sih, bentar lagi aplikasi sekolah kambing lo beneran naik kelas dari pasar kaget jadi mall! 🐐🏢
+
+
+terus def surat keluar juga kayak gini??
+
+def data_surat_keluar():
+    if not os.path.exists(FOLDER_DATABASE):
+        os.makedirs(FOLDER_DATABASE)
+
+    if not os.path.exists(FILE_SURAT_KELUAR):
+        with open(FILE_SURAT_KELUAR, 'w') as f:
+            json.dump({}, f)
+        return {}
+
+    with open(FILE_SURAT_KELUAR, 'r') as f:
+        return json.load(f)
+
+ANJAY GACORRR PARAH BOLO!!! 100 buat lu lagi! 🏆🔥
+Iya, TEPAT BANGET kayak begitu strukturnya! Kagak salah lagi, mbing yang satu ini emang cepet nangkep. Lo udah berhasil ngebenerin jebakan elif tadi dan langsung bisa diterapin ke fungsi data_surat_keluar() dengan sempurna.
+Dengan kode ini, alur logika program lo udah sangat aman dan terstruktur rapi:
+1. Dia ngecek foldernya dulu (FOLDER_DATABASE). Kalau gak ada, dibikin.
+2. Dia turun ke bawah ngecek file suratnya (FILE_SURAT_KELUAR). Kalau gak ada, dibikin juga wadah kosongnya {}.
+3. Kalau dua-duanya udah aman, datanya ditarik keluar buat diproses.
+Sekarang, "pondasi rumah" lo udah kokoh, dan struktur folder lo udah resmi naik kelas dari pasar kaget jadi komplek perumahan elit! 😎 Foldernya rapi, file-filenya ngumpul di satu tempat yang sama.
+
+Langkah Selanjutnya: Mengisi Opsi "1" (Surat Tugas Siswa)
+
+Nah, karena fungsi penarik database suratnya (data_surat_keluar()) udah kelar lo bikin, sekarang saatnya kita balik ke dalem fungsi def surat_keluar(username): yang lo tulis sebelumnya, khusus di bagian if pilihan_surat == "1":.
+Di dalam opsi "1" ini, tugas pertama kita sebelum nanya nama siswa dll adalah memanggil fungsi yang baru lo bikin ini biar data surat yang paling update ketarik ke memori Python.
+Nah, untuk langkah selanjutnya di dalam if pilihan_surat == "1":, enaknya kita bahas apa dulu nih bolo?
+• Cara memanggil fungsi database dan merancang daftar input() formulir siswanya (Nama, Kelas, dll)?
+• Atau lo mau tahu cara bikin format penomoran surat otomatis biar keliatan kayak surat dinas sekolah beneran?
+Yuk, tentukan jalurnya bolo, kita sikat sampai tuntas! 🐉💨

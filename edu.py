@@ -10,12 +10,17 @@ def bersihin(detik=0):
     else:
         os.system('clear')
 
-FILE_DATABASE = "users.json"
+FOLDER_DATABASE = "data_kambing"
+FILE_DATABASE = os.path.join(FOLDER_DATABASE, "users.json")
+FILE_SURAT_KELUAR = os.path.join(FOLDER_DATABASE, "surat_keluar.json")
 
 def enkripsi_hatimu(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
 def data_kambing():
+    if not os.path.exists(FOLDER_DATABASE):
+        os.makedirs(FOLDER_DATABASE)
+
     if not os.path.exists(FILE_DATABASE):
         with open(FILE_DATABASE, 'w') as f:
             json.dump({}, f)
@@ -23,6 +28,18 @@ def data_kambing():
 
     with open(FILE_DATABASE, 'r') as f:
         return json.load(f)
+
+def data_surat_keluar():
+    if not os.path.exists(FOLDER_DATABASE):
+        os.makedirs(FOLDER_DATABASE)
+
+    if not os.path.exists(FILE_SURAT_KELUAR):
+        with open(FILE_SURAT_KELUAR, 'w') as f:
+            json.dump({}, f)
+        return {}
+
+    with open(FILE_SURAT_KELUAR, 'r') as f:
+        return json.load(f) 
 
 def simpan_data_user(data):
     with open(FILE_DATABASE, 'w') as f:
@@ -121,8 +138,21 @@ def profil_kambing(username):
                     input(f"\nKetik Enter untuk Coba lagi!")
         elif pilihan_profil == "c":
             bersihin()
-            print("\nFitur ubah password dalam pembangunan")
-            input("\nTekan Enter untuk kembali!")
+            database = data_kambing()
+            print(f"{warna.BIRU}=======FORM UBAH PASSWORD BINNENSTAD SCHOOL======={warna.RESET}")
+            while True:
+                pass_lama = input("Masukkan password lama kamu kambing: ")
+                pass_lama_aman = enkripsi_hatimu(pass_lama)
+                if pass_lama_aman == database[username]["password"]:
+                    pass_baru = input("🔐GASSS masukkan password baru kamu: ")
+                    database[username]["password"] = enkripsi_hatimu(pass_baru)
+                    simpan_data_user(database)
+                    print(f"\n{warna.HIJAU}🤗 Password berhasil diubah bolo!🐐{warna.RESET}")
+                    input("\nTekan Enter untuk kembali, jangan tekan tombol power, nanti komputernya mati!")
+                    break                    
+                else:
+                    print(f"\n{warna.MERAH}LHO LHO LHO, HAYOLOH, APA PASSWORD LAMA? LUPA? YNTKTS 🗿{warna.RESET}")
+                input("\nCOBA LAGI BOS!")
         elif pilihan_profil == "d":
             bersihin()
             print("\nKembali ke Dashboard...")
@@ -130,6 +160,27 @@ def profil_kambing(username):
         else:
             print(f"\n{warna.MERAH}Ngantuk bolo? 🐼{warna.RESET}")
             input("\nTekan Enter untuk coba lagi ketik yang bener njirr, gue tampol lu wkwkw")
+
+def surat_keluar(username):
+    while True:
+        bersihin(1.5)
+        print("=================================================================")
+        print(f"\n{warna.BIRU}🖨📃SURAT KELUAR BINNENSTAD SCHOOL 🖊{warna.RESET}")
+        print("=================================================================")
+        print(f"Halo mbing, {warna.KUNING}{username.upper()}{warna.RESET}, silahkan pilih menu di bawah ini!")
+        print("1. SURAT TUGAS SISWA")
+        print("2. SURAT TUGAS GURU")
+        print("3. SURAT REKOMENDASI")
+        print("4. SURAT UNDANGAN RAPAT")
+        print("5. SURAT PEMBERITAHUAN")
+        print("6. SURAT KETERANGAN SISWA")
+        print("7. SURAT KETERANGAN GURU")
+        print("8. SURAT PENGANTAR")
+        pilihan_surat = input(f"\n{warna.GRIJS}Silhkan pilih opsi (1-8) untuk mulai membuat surat")
+        if pilihan_surat == "1":
+            bersihin()
+
+
 
 def menu_arsip(username):
     while True:
