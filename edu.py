@@ -1,7 +1,8 @@
 import sys, os, time
 import json
-import hashlib
+import hashlib, msvcrt
 import warna
+from datetime import datetime
 
 def bersihin(detik=0):
     time.sleep(detik)
@@ -16,6 +17,20 @@ FILE_SURAT_KELUAR = os.path.join(FOLDER_DATABASE, "surat_keluar.json")
 
 def enkripsi_hatimu(password):
     return hashlib.sha256(password.encode()).hexdigest()
+
+def get_dag():
+    return datetime.now().day
+
+def get_maand():
+    maanden = [
+        "Januari", "Februari", "Maart", "April", "Mei", "Juni", 
+        "Juli", "Augustus", "September", "Oktober", "November", "December"
+    ]
+    maand_index = datetime.now().month - 1
+    return maanden[maand_index]
+
+def get_jaar():
+    return datetime.now().year
 
 def data_kambing():
     if not os.path.exists(FOLDER_DATABASE):
@@ -39,7 +54,11 @@ def data_surat_keluar():
         return {}
 
     with open(FILE_SURAT_KELUAR, 'r') as f:
-        return json.load(f) 
+        return json.load(f)
+
+def simpan_surat_keluar(data):
+    with open(FILE_SURAT_KELUAR, 'w') as f:
+        json.dump(data, f, indent=4)
 
 def simpan_data_user(data):
     with open(FILE_DATABASE, 'w') as f:
@@ -179,12 +198,43 @@ def surat_keluar(username):
         pilihan_surat = input(f"\n{warna.GRIJS}Silhkan pilih opsi (1-8) untuk mulai membuat surat")
         if pilihan_surat == "1":
             bersihin()
-
-
+            db_surat = data_surat_keluar()
+            jumlah_surat = len(db_surat) + 1
+            nomor_surat = f"{str(jumlah_surat).zfill(3)}/STS/BNS/2026"
+            print("🌺======     SURAT TUGAS SISWA       =======🌺")
+            print(f"NOMOR SURAT: {warna.KUNING}{nomor_surat}{warna.RESET}")
+            print("===============================================")
+            nama_siswa = input("Nama Lengkap Siswa: ").strip()
+            kelas_siswa = input("Kelas (contoh: X-A): ").strip()
+            keperluan = input("Keperluan / Tugas: ").strip()
+            hari_tanggal = input("Hari/Tanggal: ").strip()
+            waktu = input("Waktu: ").strip()
+            tempat = input("Tempat: ").strip()
+            print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
+            print("Schooldirecteur")
+            print("Willem van Limburg")
+            if not nama_siswa or not kelas_siswa or not keperluan:
+                print(f"\n{warna.MERAH}💀Maaf ye, tapi formulir tidak boleh kosong pak!")
+                input("\nTekan Enter untuk melanjutkan pengisian form...")
+                continue
+            db_surat[nomor_surat] = {
+                "jenis_surat": "Surat Tugas Siswa",
+                "nama_siswa": nama_siswa,
+                "kelas": kelas_siswa,
+                "keperluan": keperluan,
+                "hari_tanggal": hari_tanggal,
+                "waktu": waktu,
+                "tempat": tempat,
+                "pembuat": username
+            }
+            simpan_surat_keluar(db_surat)
+            print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!")
+            input("\nTekan Enter untuk kembali ke menu surat keluar!")
+            break
 
 def menu_arsip(username):
     while True:
-        bersihin(1.5)
+        bersihin(1)
         print("===============================================")
         print(f"{warna.KUNING}📝ARSIP SURAT MENYURAT🌻{warna.RESET}")
         print(f"Halo bolo, {warna.BIRU}{username.upper()}{warna.RESET}")
@@ -195,8 +245,77 @@ def menu_arsip(username):
 
         pilihan_arsip = input("pilih sub-menu dengan ketik (a/b/c) ya bos:... ").lower()
         if pilihan_arsip == "a":
-            print(f"\n{warna.BIRU}[anda masuk ke dalam arsip SURAT KELUAR 💠]{warna.RESET}")
-            input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
+            bersihin(1)
+            db_surat = data_surat_keluar()
+            daftar_kambing = list(db_surat.keys())
+            daftar_kambing.append("BACK")
+            sorotan = 0
+            while True:
+                bersihin()
+                print(f"\n{warna.BIRU}[anda masuk ke dalam arsip SURAT KELUAR 💠]{warna.RESET}")
+                print("==============================================")
+                print("pilih daftar surat di bawah ini!")
+                print("===============================================")
+
+                if len(daftar_kambing) == 1 and daftar_kambing[0] == "BACK":
+                    print(f"{warna.KUNING}Belum ada surat yang diarsipkan mbing! 🐏{warna.RESET}")
+                    print(f" {warna.KUNING}-->{warna.RESET} {warna.MERAH}[ KEMBALI KE MENU ARSIP]{warna.RESET}")
+
+                    tombol = msvcrt.getch()
+                    if tombol == b'\r' or tombol == 13:
+                        break
+                    continue
+                    
+                for index, no_surat in enumerate(daftar_kambing):
+                    if no_surat == "BACK":
+                        if index == sorotan:
+                            print(f" {warna.KUNING}-->{warna.MERAH}[KEMBALI KE MENU ARSIP]{warna.RESET}")
+                        else:
+                            print(f"    {warna.GRIJS}[KEMBALI KE MENU ARSIP]{warna.RESET}")
+                    else:
+                        info_surat = db_surat[no_surat]
+                        if index == sorotan:
+                            print(f" {warna.KUNING}-->{warna.RESET} {no_surat} || {info_surat['nama_siswa']} || {info_surat['pembuat']}")
+                        else:
+                            print(f"    {no_surat} || {info_surat['nama_siswa']} || {info_surat['pembuat']}")                        
+
+                print("===================================================================================")
+                tombol = msvcrt.getch()
+
+                if tombol == b'\xe0' or tombol == 224:
+                    arah = msvcrt.getch()
+
+                    if arah == b'H' or arah == 72:
+                        if sorotan > 0:
+                            sorotan -= 1
+
+                    elif arah == b'P' or arah == 80:
+                        if sorotan < len(daftar_kambing) - 1:
+                            sorotan += 1
+
+                elif tombol == b'\r' or tombol == 13:
+                    no_surat_chosen = daftar_kambing[sorotan]
+                    if no_surat_chosen == "BACK":
+                        break
+                    else:
+                        bersihin()
+                        info_surat = db_surat[no_surat_chosen]
+
+                        print("🌺======     SURAT TUGAS SISWA       =======🌺")
+                        print(f"NOMOR SURAT: {warna.KUNING}{no_surat_chosen}{warna.RESET}")
+                        print("===============================================")
+                        print(f"Nama Siswa       : {info_surat['nama_siswa']}")
+                        print(f"Kelas            : {info_surat['kelas']}")
+                        print(f"untuk mengikuti kegiatan {info_surat['keperluan']} pada,")
+                        print(f"hari, tanggal    : {info_surat['hari_tanggal']}")
+                        print(f"waktu            : {info_surat['waktu']}")
+                        print(f"tempat           : {info_surat['tempat']}")
+                        print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
+                        print("Schooldirecteur")
+                        print("Willem van Limburg")
+                        print(f"==============================================")
+                        input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
+        
         elif pilihan_arsip == "b":
             print(f"\n{warna.BIRU}[anda masuk ke dalam arsip SURAT MASUK 💠]{warna.RESET}")
             input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
@@ -214,21 +333,18 @@ def binnenstad_homepage(username):
         print(f"{warna.KUNING}      SISTEM ADMINISTRASI BINNENSTAD SCHOOL      {warna.RESET}")
         print("===============================================")
         print(f"{warna.BIRU} Halo, Kambing: 🐐 {username.upper()}{warna.RESET}")
-        print("1. Arsip")
-        print("2. Data Log")
-        print("3. Surat-menyurat")
-        print("4. Inventaris")
-        print("5. Profil")
-        print("6. Keluar")
+        print("1. Arsip || 2. Data Log || 3. Surat-Menyurat || 4. Inventaris || 5. Profil || 6. Keluar")
         print("===============================================")
 
         pilihan = input("silahkan beralih ke menu dasbor berikut (1-6): ")
 
         if pilihan == "1":
             menu_arsip(username)
-        elif pilihan in ["2", "3", "4"]:
+        elif pilihan in ["2", "4"]:
             print(f"\nfitur belum ada hehehehe")
             input("\nTekan enter untuk kembali ke home!")
+        elif pilihan == "3":
+            surat_keluar(username)
         elif pilihan == "5":
             profil_kambing(username)
         elif pilihan == "6":

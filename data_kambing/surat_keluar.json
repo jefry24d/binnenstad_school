@@ -1,0 +1,32 @@
+{
+    "001/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama_siswa": "Geoffrey Zeldenthuis",
+        "kelas": "XI-C",
+        "keperluan": "\"Seminar Internasional | Book Preview: Knowledge Politics in the Age of Populism\"",
+        "hari_tanggal": "Maandag, 19 Oktober 2026",
+        "waktu": "van 09.00 tot 12.00 uur 's middags",
+        "tempat": "Kampus Leiden Den Haag, Anna van Buerenplein 301, 2595 DG Den Haag",
+        "pembuat": "kambing001"
+    },
+    "002/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama_siswa": "Dennis van Royen",
+        "kelas": "X-D",
+        "keperluan": "Nederlandse Informatica Olympiade (NIO)",
+        "hari_tanggal": "21 Januari 2027",
+        "waktu": "-",
+        "tempat": "Universiteit Twente, Kampstraat 8, 3741 AR Baarn",
+        "pembuat": "kambing001"
+    },
+    "003/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama_siswa": "Sophie van Dijk",
+        "kelas": "XI-C",
+        "keperluan": "Een laagdrempelige maar zeer populaire landelijke wedstrijd die zich richt op informatica, logisch denken en computational thinking \"De Beverwedstrijd\"",
+        "hari_tanggal": "Donderdag, 5 November 2026",
+        "waktu": "07.00 tot 11.00 uur's middags",
+        "tempat": "Directie Onderwijs Kantoor uit Amsterdam, Amstel 1, 1011 PN Amsterdam",
+        "pembuat": "juliabern"
+    }
+}
