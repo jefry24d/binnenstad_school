@@ -28,5 +28,25 @@
         "waktu": "07.00 tot 11.00 uur's middags",
         "tempat": "Directie Onderwijs Kantoor uit Amsterdam, Amstel 1, 1011 PN Amsterdam",
         "pembuat": "juliabern"
+    },
+    "004/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama": "Lisa Femke",
+        "sub_data": "X-A",
+        "keperluan": "Dynamics of Spinning Pipes Conveying Fluid",
+        "hari_tanggal": "Maandag, 19 Oktober 2026",
+        "waktu": "14.30 uur tot einde",
+        "tempat": "Academiegebouw, University of Groningen, Broerstraat 5, 9712 CP Groningen",
+        "pembuat": "kambing001"
+    },
+    "005/STG/BNS/2026": {
+        "jenis_surat": "Surat Tugas Guru",
+        "nama": "Mark Jansen",
+        "sub_data": "Guru Mata Pelajaran Matematika",
+        "keperluan": "UvA Open Campus Day",
+        "hari_tanggal": "Vrijdag, 30 Oktober 2026",
+        "waktu": "13.00 tot 18.00 uur's avond",
+        "tempat": "Universiteit van Amsterdam, 1012 WP Amsterdam",
+        "pembuat": "juliabern"
     }
 }

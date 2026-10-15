@@ -196,16 +196,22 @@ def surat_keluar(username):
         print("7. SURAT KETERANGAN GURU")
         print("8. SURAT PENGANTAR")
         pilihan_surat = input(f"\n{warna.GRIJS}Silhkan pilih opsi (1-8) untuk mulai membuat surat")
-        if pilihan_surat == "1":
+        if pilihan_surat in ["1", "2"]:
+            if pilihan_surat == "1":
+                kategori = "Siswa"
+                kode_surat = "STS"
+            else:
+                kategori = "Guru"
+                kode_surat = "STG"
             bersihin()
             db_surat = data_surat_keluar()
             jumlah_surat = len(db_surat) + 1
-            nomor_surat = f"{str(jumlah_surat).zfill(3)}/STS/BNS/2026"
-            print("🌺======     SURAT TUGAS SISWA       =======🌺")
+            nomor_surat = f"{str(jumlah_surat).zfill(3)}/{kode_surat}/BNS/2026"
+            print(f"🌺======     SURAT TUGAS {kategori.upper()}       =======🌺")
             print(f"NOMOR SURAT: {warna.KUNING}{nomor_surat}{warna.RESET}")
             print("===============================================")
-            nama_siswa = input("Nama Lengkap Siswa: ").strip()
-            kelas_siswa = input("Kelas (contoh: X-A): ").strip()
+            nama_target = input(f"Nama Lengkap {kategori}: ").strip()
+            sub_target = input(f"Kelas/Jabatan: ").strip()
             keperluan = input("Keperluan / Tugas: ").strip()
             hari_tanggal = input("Hari/Tanggal: ").strip()
             waktu = input("Waktu: ").strip()
@@ -213,14 +219,14 @@ def surat_keluar(username):
             print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
             print("Schooldirecteur")
             print("Willem van Limburg")
-            if not nama_siswa or not kelas_siswa or not keperluan:
+            if not nama_target or not sub_target or not keperluan:
                 print(f"\n{warna.MERAH}💀Maaf ye, tapi formulir tidak boleh kosong pak!")
                 input("\nTekan Enter untuk melanjutkan pengisian form...")
                 continue
             db_surat[nomor_surat] = {
-                "jenis_surat": "Surat Tugas Siswa",
-                "nama_siswa": nama_siswa,
-                "kelas": kelas_siswa,
+                "jenis_surat": f"Surat Tugas {kategori}",
+                "nama": nama_target,
+                "sub_data": sub_target,
                 "keperluan": keperluan,
                 "hari_tanggal": hari_tanggal,
                 "waktu": waktu,
@@ -230,6 +236,9 @@ def surat_keluar(username):
             simpan_surat_keluar(db_surat)
             print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!")
             input("\nTekan Enter untuk kembali ke menu surat keluar!")
+            break
+        else:
+            print(f"\n{warna.MAGENTA}SURAT LAIN SEDANG DALAM PEMBANGUNAN MBING ✋😌")
             break
 
 def menu_arsip(username):
@@ -256,6 +265,7 @@ def menu_arsip(username):
                 print("==============================================")
                 print("pilih daftar surat di bawah ini!")
                 print("===============================================")
+                print("     NOMOR SURAT || PENERIMA SURAT || PETUGAS")
 
                 if len(daftar_kambing) == 1 and daftar_kambing[0] == "BACK":
                     print(f"{warna.KUNING}Belum ada surat yang diarsipkan mbing! 🐏{warna.RESET}")
@@ -275,9 +285,9 @@ def menu_arsip(username):
                     else:
                         info_surat = db_surat[no_surat]
                         if index == sorotan:
-                            print(f" {warna.KUNING}-->{warna.RESET} {no_surat} || {info_surat['nama_siswa']} || {info_surat['pembuat']}")
+                            print(f" {warna.KUNING}-->{warna.RESET} {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")
                         else:
-                            print(f"    {no_surat} || {info_surat['nama_siswa']} || {info_surat['pembuat']}")                        
+                            print(f"    {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")                        
 
                 print("===================================================================================")
                 tombol = msvcrt.getch()
@@ -296,20 +306,25 @@ def menu_arsip(username):
                 elif tombol == b'\r' or tombol == 13:
                     no_surat_chosen = daftar_kambing[sorotan]
                     if no_surat_chosen == "BACK":
+                        print("Loading...")
                         break
                     else:
                         bersihin()
                         info_surat = db_surat[no_surat_chosen]
 
-                        print("🌺======     SURAT TUGAS SISWA       =======🌺")
+                        print(f"🌺======     {info_surat['jenis_surat'].upper()}       =======🌺")
                         print(f"NOMOR SURAT: {warna.KUNING}{no_surat_chosen}{warna.RESET}")
                         print("===============================================")
-                        print(f"Nama Siswa       : {info_surat['nama_siswa']}")
-                        print(f"Kelas            : {info_surat['kelas']}")
+                        status_kambing = info_surat['jenis_surat'].split()[-1]
+                        label_posisi = "kelas" if status_kambing == "Siswa" else "Jabatan"
+                        nama_penerima = info_surat.get('nama', info_surat.get('nama_siswa'))
+                        print(f"Nama {status_kambing}       : {nama_penerima}")
+                        data_pendukung = info_surat.get('sub_data', info_surat.get('kelas'))
+                        print(f"{label_posisi}          : {data_pendukung}")
                         print(f"untuk mengikuti kegiatan {info_surat['keperluan']} pada,")
-                        print(f"hari, tanggal    : {info_surat['hari_tanggal']}")
-                        print(f"waktu            : {info_surat['waktu']}")
-                        print(f"tempat           : {info_surat['tempat']}")
+                        print(f"hari, tanggal   : {info_surat['hari_tanggal']}")
+                        print(f"waktu           : {info_surat['waktu']}")
+                        print(f"tempat          : {info_surat['tempat']}")
                         print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
                         print("Schooldirecteur")
                         print("Willem van Limburg")
@@ -332,7 +347,7 @@ def binnenstad_homepage(username):
         print("\n=============================================")
         print(f"{warna.KUNING}      SISTEM ADMINISTRASI BINNENSTAD SCHOOL      {warna.RESET}")
         print("===============================================")
-        print(f"{warna.BIRU} Halo, Kambing: 🐐 {username.upper()}{warna.RESET}")
+        print(f"Halo, Kambing: 🐐 {warna.BIRU}{username.upper()}{warna.RESET}")
         print("1. Arsip || 2. Data Log || 3. Surat-Menyurat || 4. Inventaris || 5. Profil || 6. Keluar")
         print("===============================================")
 
