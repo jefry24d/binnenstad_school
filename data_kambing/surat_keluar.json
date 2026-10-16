@@ -48,5 +48,25 @@
         "waktu": "13.00 tot 18.00 uur's avond",
         "tempat": "Universiteit van Amsterdam, 1012 WP Amsterdam",
         "pembuat": "juliabern"
+    },
+    "006/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama": "Noah De Jong",
+        "sub_data": "XII-A",
+        "keperluan": "Proeftraining voor jeugdspelers bij de selectie van Ajax uit 2026",
+        "hari_tanggal": "26 tot 30 Oktober 2026",
+        "waktu": "-",
+        "tempat": "Borchlandweg 18, 1114 BD Duivendrecht (Ouder-Amstel)",
+        "pembuat": "kambing001"
+    },
+    "007/SR-S/BNS/2026": {
+        "jenis_surat": "Surat Rekomendasi Siswa",
+        "nama": "Lucas Van Paradijs",
+        "sub_data": "X-E",
+        "keperluan": "Internationaal studentenseminar over de klimaatcrisis 2026",
+        "hari_tanggal": "Mandaag, 26 Oktober 2026",
+        "waktu": "Van 10.00 tot en met 14.00 uur",
+        "tempat": "School of Arts and Humanities, University of Cambridge, Silver Street, Cambridge, CB3 9EP,",
+        "pembuat": "juliabern"
     }
 }
