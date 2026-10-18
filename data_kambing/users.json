@@ -4,13 +4,27 @@
         "wa": "088224109913",
         "bio": "hidupku terlalu singkat untuk sekedar makan rumput \ud83d\udc10",
         "email": "kambingmarinasi@gmail.com",
-        "ig": "@kambingolengkapten"
+        "ig": "@kambingolengkapten",
+        "barang_diambil": {
+            "KERTAS HVS A4 80 GSM (SATUAN RIM)": 1
+        }
     },
     "juliabern": {
         "password": "10176e7b7b24d317acfcf8d2064cfd2f24e154f7b5a96603077d5ef813d6a6b6",
         "wa": "088914528899",
         "bio": "Saya adalah seorang administrator, jika ada keperluan mendesak, dapat menghubungi whatsapp!\ud83d\udcde",
         "email": "bern.012@binnenstad.gmail.com",
-        "ig": "-"
+        "ig": "-",
+        "barang_diambil": {
+            "SPIDOL PAPAN": 1,
+            "KERTAS HVS A4 80 GSM (SATUAN RIM)": 0
+        }
+    },
+    "lucas": {
+        "password": "48d59708c899f64b4805ae737d0eaff7db75114619d523d1134f935cf2c9f956",
+        "wa": "081924773213",
+        "bio": "santun, sopan dan ceria, jangan lupa berikan \"glimlach\" \ud83d\ude0a",
+        "email": "lucas12@binnenstad.gmail.com",
+        "ig": "lucasJans12"
     }
 }

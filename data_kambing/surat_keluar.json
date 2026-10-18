@@ -39,26 +39,6 @@
         "tempat": "Academiegebouw, University of Groningen, Broerstraat 5, 9712 CP Groningen",
         "pembuat": "kambing001"
     },
-    "005/STG/BNS/2026": {
-        "jenis_surat": "Surat Tugas Guru",
-        "nama": "Mark Jansen",
-        "sub_data": "Guru Mata Pelajaran Matematika",
-        "keperluan": "UvA Open Campus Day",
-        "hari_tanggal": "Vrijdag, 30 Oktober 2026",
-        "waktu": "13.00 tot 18.00 uur's avond",
-        "tempat": "Universiteit van Amsterdam, 1012 WP Amsterdam",
-        "pembuat": "juliabern"
-    },
-    "006/STS/BNS/2026": {
-        "jenis_surat": "Surat Tugas Siswa",
-        "nama": "Noah De Jong",
-        "sub_data": "XII-A",
-        "keperluan": "Proeftraining voor jeugdspelers bij de selectie van Ajax uit 2026",
-        "hari_tanggal": "26 tot 30 Oktober 2026",
-        "waktu": "-",
-        "tempat": "Borchlandweg 18, 1114 BD Duivendrecht (Ouder-Amstel)",
-        "pembuat": "kambing001"
-    },
     "007/SR-S/BNS/2026": {
         "jenis_surat": "Surat Rekomendasi Siswa",
         "nama": "Lucas Van Paradijs",
@@ -68,5 +48,15 @@
         "waktu": "Van 10.00 tot en met 14.00 uur",
         "tempat": "School of Arts and Humanities, University of Cambridge, Silver Street, Cambridge, CB3 9EP,",
         "pembuat": "juliabern"
+    },
+    "006/SR-S/BNS/2026": {
+        "jenis_surat": "Surat Rekomendasi Siswa",
+        "nama": "Bram van den Berg",
+        "sub_data": "XII-B",
+        "keperluan": "Internationale Natuurkunde Olympiade (IPhO) 2026",
+        "hari_tanggal": "Woensdag, 11 November 2026",
+        "waktu": "08.00 tot 16.00 uur 's middags",
+        "tempat": "Technische Universiteit Delft, Mekelweg 5, 2628 CD Delft",
+        "pembuat": "kambing001"
     }
 }
