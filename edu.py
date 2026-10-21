@@ -4,6 +4,7 @@ import hashlib, msvcrt
 import warna
 from datetime import datetime
 from rute_surat.surat_keluar import surat_keluar
+from rute_surat.surat_masuk import surat_masuk
 
 def bersihin(detik=0):
     time.sleep(detik)
@@ -14,6 +15,7 @@ def bersihin(detik=0):
 
 FOLDER_DATABASE = "data_kambing"
 FILE_BOLO = os.path.join(FOLDER_DATABASE, "users.json")
+FILE_SURAT_MASUK = os.path.join(FOLDER_DATABASE, "surat_masuk.json")
 FILE_SURAT_KELUAR = os.path.join(FOLDER_DATABASE, "surat_keluar.json")
 FILE_INVENTARIS = os.path.join(FOLDER_DATABASE, "inventaris_kambing.json")
 
@@ -186,6 +188,43 @@ def profil_kambing(username):
         else:
             print(f"\n{warna.MERAH}Ngantuk bolo? 🐼{warna.RESET}")
             input("\nTekan Enter untuk coba lagi ketik yang bener njirr, gue tampol lu wkwkw")
+
+def menu_surat_menyurat(username):
+    menu_input_sm = ["SURAT KELUAR", "SURAT MASUK", "KEMBALI KE HOMEPAGE"]
+    sorotan_input_sm = 0
+
+    while True:
+        bersihin()
+        print("=============================================")
+        print("📥 MENU SURAT-MENYURAT BINNENSTAD 📤")
+        print("=============================================")
+        for index_input, menu_penerbitan in enumerate(menu_input_sm):
+            if index_input == sorotan_input_sm:
+                print(f" {warna.KUNING}-->{warna.RESET}{warna.BIRU}[ {menu_penerbitan} ]{warna.RESET}")
+            else:
+                print(f"    {warna.GRIJS}[ {menu_penerbitan} ]{warna.RESET}")
+        print("===============================================")
+
+        batas_input = len(menu_input_sm) - 1
+        aksi_input, sorotan_input_sm = navigasi_kambing(sorotan_input_sm, batas_input)
+
+        if aksi_input == "ENTER":
+            if sorotan_input_sm == 0:
+                bersihin()
+                surat_keluar(username)
+                while msvcrt.kbhit():
+                    msvcrt.getch()
+
+            elif sorotan_input_sm == 1:
+                bersihin()
+                surat_masuk(username)
+                while msvcrt.kbhit():
+                    msvcrt.getch()
+
+            elif sorotan_input_sm == 2:
+                print("otw balikk boloo... 👋😹")
+                time.sleep(1)
+                break
 
 def inventaris_kambing(username):
     pilih_menu_inventaris = ["TAMBAH STOK", "AMBIL STOK", "PINJAM BARANG", "INFO USER", "BACK"]
@@ -430,8 +469,75 @@ def menu_arsip(username):
                             sorotan = 0
 
             if sorotan_arsip == 1:
-                print(f"\n{warna.BIRU}[anda masuk ke dalam arsip SURAT MASUK 💠]{warna.RESET}")
-                input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
+                bersihin()
+                db_masuk = baca_json(FILE_SURAT_MASUK)
+                daftar_masuk = list(db_masuk.keys())
+                daftar_masuk.append("BACK")
+                sorotan_m = 0
+                while True:
+                    bersihin()
+                    print(f"======================================================")
+                    print(f"{warna.KUNING}ARSIP SURAT MASUK BINNENSTAD SCHOOL{warna.RESET}")
+                    print(f"======================================================")
+                    if len(daftar_masuk) == 1 and daftar_masuk[0] == "BACK":
+                        print(f"{warna.MAGENTA}Belum ada surat masuk bol! 🐐{warna.RESET}")
+                    for index, no_surat in enumerate(daftar_masuk):
+                        if no_surat == "BACK":
+                            if index == sorotan_m:
+                                print(f" {warna.KUNING}-->{warna.MERAH}[KEMBALI KE MENU ARSIP]{warna.RESET}")
+                            else:
+                                print(f"    {warna.GRIJS}[KEMBALI KE MENU ARSIP]{warna.RESET}")
+                        else:
+                            masuk_aktif = db_masuk[no_surat]
+                            if index == sorotan_m:
+                                print(f" {warna.KUNING}-->{warna.RESET} {no_surat:<24} || {masuk_aktif['surat_dari']} || {masuk_aktif['perihal']} || {masuk_aktif['penerima']}")
+                            else:
+                                print(f"    {no_surat:<24} || {masuk_aktif['surat_dari']} || {masuk_aktif['perihal']} || {masuk_aktif['penerima']}")                        
+
+                    print("===================================================================================")
+                    batas_menu_masuk = len(daftar_masuk) -1
+                    aksi_m, sorotan_m = navigasi_kambing(sorotan_m, batas_menu_masuk)
+
+                    if aksi_m == "ENTER":
+                        no_dipilih = daftar_masuk[sorotan_m]
+                        if no_dipilih == "BACK":
+                            break
+                        else:
+                            bersihin()
+                            masuk_aktif = db_masuk[no_dipilih]        
+                            print(f"{warna.KUNING}===               🌸🌸🌸  BINNENSTAD SCHOOL   🌸🌸🌸                    ==={warna.RESET}")
+                            print(f"----------------------------------------------------------------------------------------")
+                            print("                                    LEMBAR DISPOSISI                                     ")
+                            print(f"========================================================================================")
+                            print(f"\n Surat dari: {masuk_aktif['surat_dari']:<40}  ||  Diterima tanggal: {masuk_aktif['diterima_tgl']}")
+                            print(f"\n No. Surat: {masuk_aktif['no_surat']:<40}     ||  Nomor Agenda: {'no_dipilih'}")
+                            print(f"\n Tgl. Surat: {masuk_aktif['tgl_surat']:<40}   ||")
+                            print(f"------------------------------------------------------")
+                            print(f"Diteruskan kepada: .................................")
+                            print(f"Instruksi / Catatan: .................................")
+                            print(f"------------------------------------------------------")
+                            print("Schooldirecteur")
+                            print("Willem van Limburg")
+                            print(f"======================================================")
+                            input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
+                    elif aksi_m == "DELETE":
+                        no_dipilih = daftar_masuk[sorotan_m]
+
+                        if no_dipilih != "BACK":
+                            konfirmasi = input(f"\n{warna.MERAH}yakin nih mau dihapus bolo?? tekan 'y' kalau setuju, tekan 'g' kalau engga setuju!{warna.RESET}").lower()
+                            if konfirmasi == "y":
+                                del db_masuk[no_dipilih]
+                                simpan_json(FILE_SURAT_MASUK, db_masuk)
+                                print(f"\n{warna.HIJAU}MANTEB BOLO, SUDAH TERHAPUS! KAYAK PERASAANMU KE DIA! 🐐{warna.RESET}")
+                                time.sleep(1.5)
+                            else:
+                                print("surat gak jadi dihapus bolo! 😊")
+                                time.sleep(1.5)
+
+                            daftar_kambing = list(db_surat.keys())
+                            daftar_kambing.append("BACK")
+                            sorotan = 0
+
             if sorotan_arsip == 2:
                 print("\nKembali ke Halaman Utama...")
                 break
@@ -454,7 +560,8 @@ def binnenstad_homepage(username):
             print(f"\nfitur belum ada hehehehe")
             input("\nTekan enter untuk kembali ke home!")
         elif pilihan == "3":
-            surat_keluar(username)
+            menu_surat_menyurat(username)
+            msvcrt.getch() if msvcrt.kbhit() else None
         elif pilihan == "4":
             inventaris_kambing(username)
         elif pilihan == "5":
@@ -476,7 +583,7 @@ def halaman_login():
             print("b. Register")
             print("c. Keluar Aplikasi")
             print("=========================")
-            opsi_aksi = input("Pilih opsi (a/b/c): ")
+            opsi_aksi = input("Pilih opsi (a/b/c): ").strip().lower()
 
             if opsi_aksi in ["a", "A"]:
                 while True:
@@ -492,13 +599,15 @@ def halaman_login():
                         print("\nLogin Berhasil! Selamat datang di Binnenstad School.")
                         time.sleep(1)
                         binnenstad_homepage(username)
+                        while msvcrt.kbhit():
+                            msvcrt.getch()
                     else:
                         print("\nLogin Gagal! yang bener dong masukkan username dan passwordnye mbing! 🐐")
                         input(f"\nTekan Enter untuk coba lagi!")
             
-            if opsi_aksi in ["b", "B"]:
+            elif opsi_aksi in ["b", "B"]:
                 daftar_member_kambing()
-            if opsi_aksi in ["c", "C"]:
+            elif opsi_aksi in ["c", "C"]:
                 print("\nKeluarrrr boloo . . . Baiii 🚶")
                 time.sleep(0.5)
                 bersihin(0)
@@ -507,4 +616,5 @@ def halaman_login():
                 print(f"\n{warna.MERAH}Bro? Haus? Ketik a, b, atau c njirrrr.{warna.RESET}")
                 input("\nTekan Enter!")
 
-halaman_login()
+if __name__ == "__main__":
+    halaman_login()

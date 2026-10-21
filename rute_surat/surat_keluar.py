@@ -3,7 +3,8 @@ import warna
 from datetime import datetime
 
 def surat_keluar(username):
-    from edu import bersihin, baca_json, simpan_json, FILE_SURAT_KELUAR
+    from edu import bersihin, baca_json, simpan_json
+    from edu import FILE_SURAT_KELUAR
     while True:
         bersihin(1.5)
         print("=================================================================")
@@ -18,7 +19,12 @@ def surat_keluar(username):
         print("6. SURAT KETERANGAN SISWA")
         print("7. SURAT KETERANGAN GURU")
         print("8. SURAT PENGANTAR")
+        print("9. BACK TO MENU")
         pilihan_surat = input(f"\n{warna.GRIJS}Silhkan pilih opsi (1-8) untuk mulai membuat surat")
+        
+        db_surat = baca_json(FILE_SURAT_KELUAR)
+        jumlah_surat = len(db_surat) + 1
+
         if pilihan_surat in ["1", "2"]:
             if pilihan_surat == "1":
                 kategori = "Siswa"
@@ -27,7 +33,10 @@ def surat_keluar(username):
                 kategori = "Guru"
                 kode_surat = "STG"
             bersihin()
+            nomor_surat = f"{str(jumlah_surat).zfill(3)}/{kode_surat}/BNS/2026"
             print(f"🌺======     SURAT TUGAS {kategori.upper()}       =======🌺")
+            print(f"NOMOR SURAT: {warna.KUNING}{nomor_surat}{warna.RESET}")
+            print("-----------------------------------------")
         elif pilihan_surat == "3":
             while True:
                 opsi_kategori = input("Masukkan kategori (S atau P):").upper()
@@ -41,19 +50,18 @@ def surat_keluar(username):
                     break
                 else:
                     print(f"{warna.MERAH}salah ketik bolo!! ☝️(￣▽￣～){warna.RESET}")
-                    input("\nMasukkan ulang bos!")
             bersihin()
-            db_surat = baca_json(FILE_SURAT_KELUAR)
-            jumlah_surat = len(db_surat) + 1
             nomor_surat = f"{str(jumlah_surat).zfill(3)}/{kode_surat}/BNS/2026"
             print(f"💫======     SURAT REKOMENDASI {kategori.upper()}       =======💫")
             print(f"NOMOR SURAT: {warna.KUNING}{nomor_surat}{warna.RESET}")
             print("-----------------------------------------")
+        elif pilihan_surat == "9":
+            print("\nKembali ke Halaman Utama...")
+            break
         else:
             print(f"\n{warna.MAGENTA}SURAT LAIN SEDANG DALAM PEMBANGUNAN MBING ✋😌")
             input(f"\n{warna.GRIJS}Tekan Enter untuk kembali...{warna.RESET}")
             break
-
         nama_target = input(f"Nama Lengkap {kategori}: ").strip()
         sub_target = input(f"Kelas/Jabatan: ").strip()
         keperluan = input("Keperluan / Tugas: ").strip()
@@ -78,6 +86,6 @@ def surat_keluar(username):
             "pembuat": username
         }
         simpan_json(FILE_SURAT_KELUAR, db_surat)
-        print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!")
+        print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!{warna.RESET}")
         input("\nTekan Enter untuk kembali ke menu surat keluar!")
         break

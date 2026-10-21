@@ -58,5 +58,15 @@
         "waktu": "08.00 tot 16.00 uur 's middags",
         "tempat": "Technische Universiteit Delft, Mekelweg 5, 2628 CD Delft",
         "pembuat": "kambing001"
+    },
+    "007/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama": "Amalia de Jong",
+        "sub_data": "XI-F",
+        "keperluan": "Rekomendasi Beasiswa Jalur Prestasi Pawang Hujan dan Badai",
+        "hari_tanggal": "Vrijdag, 23 Oktober 2026",
+        "waktu": "13.00 pm tot einde",
+        "tempat": "Academiegebouw, University of Groningen",
+        "pembuat": "lucas"
     }
 }

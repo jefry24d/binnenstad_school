@@ -14,5 +14,9 @@
     "KERTAS HVS F4 80 GSM(SATUAN RIM)": {
         "stok": 16,
         "dipinjam": 0
+    },
+    "BUKU TULIS 32 LEMBAR": {
+        "stok": 30,
+        "dipinjam": 0
     }
 }
