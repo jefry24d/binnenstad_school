@@ -1,0 +1,77 @@
+[
+    {
+        "waktu": "2026-10-28 14:01:11",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-28 14:01:29",
+        "user": "KAMBING001",
+        "aktivitas": "kembali ke halaman utama"
+    },
+    {
+        "waktu": "2026-10-28 14:01:54",
+        "user": "KAMBING001",
+        "aktivitas": "meminjam barang LCD-PROYEKTOR sebanyak 1."
+    },
+    {
+        "waktu": "2026-10-29 09:55:00",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 09:55:53",
+        "user": "WILLEM99",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 09:56:48",
+        "user": "WILLEM99",
+        "aktivitas": "telah menambahkan barang LAPTOP ASUS 12U 2026 sejumlah 60"
+    },
+    {
+        "waktu": "2026-10-29 09:59:14",
+        "user": "JULIABERN",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 10:02:10",
+        "user": "JULIABERN",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 10:02:23",
+        "user": "JULIABERN",
+        "aktivitas": "telah mengambil barang KERTAS HVS F4 80 GSM(SATUAN RIM) sejumlah 1"
+    },
+    {
+        "waktu": "2026-10-29 10:02:37",
+        "user": "JULIABERN",
+        "aktivitas": "meminjam barang LAPTOP ASUS 12U 2026 sebanyak 1."
+    },
+    {
+        "waktu": "2026-10-29 10:02:59",
+        "user": "JULIABERN",
+        "aktivitas": "meminjam barang KERTAS HVS A4 80 GSM (SATUAN RIM) sebanyak 1."
+    },
+    {
+        "waktu": "2026-10-29 10:03:10",
+        "user": "JULIABERN",
+        "aktivitas": "mengembalikan KERTAS HVS A4 80 GSM (SATUAN RIM)."
+    },
+    {
+        "waktu": "2026-10-29 13:28:57",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 13:30:42",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-10-29 13:31:55",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    }
+]

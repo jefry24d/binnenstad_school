@@ -3,8 +3,9 @@ import warna
 from datetime import datetime
 
 def surat_keluar(username):
-    from edu import bersihin, baca_json, simpan_json
+    from edu import bersihin, baca_json, simpan_json, catat_log
     from edu import FILE_SURAT_KELUAR
+    from edu import FILE_LOG_GLOBAL
     while True:
         bersihin(1.5)
         print("=================================================================")
@@ -86,6 +87,7 @@ def surat_keluar(username):
             "pembuat": username
         }
         simpan_json(FILE_SURAT_KELUAR, db_surat)
+        catat_log(username, f"telah membuat surat keluar dengan nomor {nomor_surat}")
         print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!{warna.RESET}")
         input("\nTekan Enter untuk kembali ke menu surat keluar!")
         break

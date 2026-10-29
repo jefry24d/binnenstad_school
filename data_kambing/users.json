@@ -5,9 +5,19 @@
         "bio": "hidupku terlalu singkat untuk sekedar makan rumput \ud83d\udc10",
         "email": "kambingmarinasi@gmail.com",
         "ig": "@kambingolengkapten",
+        "role": "godmode",
         "barang_diambil": {
             "KERTAS HVS A4 80 GSM (SATUAN RIM)": 1
-        }
+        },
+        "log_pinjem": [
+            {
+                "nama_barang": "LCD-PROYEKTOR",
+                "jumlah": 1,
+                "waktu_pinjem": "2026-10-28 14:01:54",
+                "waktu_balik": "-",
+                "status": "DIPINJEM"
+            }
+        ]
     },
     "juliabern": {
         "password": "10176e7b7b24d317acfcf8d2064cfd2f24e154f7b5a96603077d5ef813d6a6b6",
@@ -15,23 +25,61 @@
         "bio": "Saya adalah seorang administrator, jika ada keperluan mendesak, dapat menghubungi whatsapp!\ud83d\udcde",
         "email": "bern.012@binnenstad.gmail.com",
         "ig": "-",
+        "role": "staff",
         "barang_diambil": {
             "SPIDOL PAPAN": 1,
-            "KERTAS HVS A4 80 GSM (SATUAN RIM)": 0
-        }
+            "KERTAS HVS A4 80 GSM (SATUAN RIM)": 0,
+            "KERTAS HVS F4 80 GSM(SATUAN RIM)": 2
+        },
+        "log_pinjem": [
+            {
+                "nama_barang": "LCD-PROYEKTOR",
+                "jumlah": 1,
+                "waktu_pinjem": "2026-10-28 12:19:41",
+                "waktu_balik": "-",
+                "status": "DIPINJEM"
+            },
+            {
+                "nama_barang": "LAPTOP ASUS 12U 2026",
+                "jumlah": 1,
+                "waktu_pinjem": "2026-10-29 10:02:37",
+                "waktu_balik": "-",
+                "status": "DIPINJEM"
+            },
+            {
+                "nama_barang": "KERTAS HVS A4 80 GSM (SATUAN RIM)",
+                "jumlah": 1,
+                "waktu_pinjem": "2026-10-29 10:02:59",
+                "waktu_balik": "-",
+                "status": "DIKEMBALIKAN",
+                "waktu_kembali": "2026-10-29 10:03:10"
+            }
+        ]
     },
     "lucas": {
         "password": "48d59708c899f64b4805ae737d0eaff7db75114619d523d1134f935cf2c9f956",
         "wa": "081924773213",
         "bio": "santun, sopan dan ceria, jangan lupa berikan \"glimlach\" \ud83d\ude0a",
         "email": "lucas12@binnenstad.gmail.com",
-        "ig": "lucasJans12"
+        "ig": "lucasJans12",
+        "role": "teacher"
     },
     "willem99": {
         "password": "f872bb77f0511d99bd6176648b47d58ffc58c564b83c3910e371179e83ece712",
         "wa": "087724167878",
         "bio": "Leer, Lezen, en leuk van slim\u261d\ufe0f\ud83e\udd89\ud83c\udf93",
         "email": "willemdutch99@binnenstad.gmail.com",
-        "ig": "@willemlimburg"
+        "ig": "@willemlimburg",
+        "role": "Schooldirecteur"
+    },
+    "bolo12": {
+        "password": "da3477bc0502883be175019d90ee1ca3ddee7aecd1ed66bdd6a376c588d20e94",
+        "wa": "088228678813",
+        "bio": "makan kacang polong sampe kembung",
+        "email": "bolo12@gmail.com",
+        "ig": "@bolodewe",
+        "role": "pending",
+        "request_role": "teacher",
+        "status": "pending"
     }
 }

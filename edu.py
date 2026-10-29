@@ -18,6 +18,7 @@ FILE_BOLO = os.path.join(FOLDER_DATABASE, "users.json")
 FILE_SURAT_MASUK = os.path.join(FOLDER_DATABASE, "surat_masuk.json")
 FILE_SURAT_KELUAR = os.path.join(FOLDER_DATABASE, "surat_keluar.json")
 FILE_INVENTARIS = os.path.join(FOLDER_DATABASE, "inventaris_kambing.json")
+FILE_LOG_GLOBAL = os.path.join(FOLDER_DATABASE, "log_kambing.json")
 
 def enkripsi_hatimu(password):
     return hashlib.sha256(password.encode()).hexdigest()
@@ -73,6 +74,20 @@ def simpan_json(alamat_kambing, data):
     with open(alamat_kambing, 'w') as f:
         json.dump(data, f, indent=4)
 
+def catat_log(username, aktivitas):
+    db_log = baca_json(FILE_LOG_GLOBAL)
+    time_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if isinstance(db_log, dict) and len(db_log) == 0:
+        db_log = []
+
+    db_log.append({
+        "waktu": time_now,
+        "user": username.upper(),
+        "aktivitas": aktivitas
+    })
+
+    simpan_json(FILE_LOG_GLOBAL, db_log)
+
 def daftar_member_kambing():
     bersihin()
     print("================================================")
@@ -93,26 +108,46 @@ def daftar_member_kambing():
     email_new = input("Email: ")
     ig_new = input("Instagram: ")
 
+    print("\nPilih Pengajuan Role Jabatan:")
+    print("1. staff || 2. teacher || 3. Schooldirecteur")
+    pilihan_role = input("Pilih opsi (1/2/3): ").strip()
+
+    if pilihan_role == "2":
+        role_req = "teacher"
+    elif pilihan_role == "3":
+        role_req = "Schooldirecteur"
+    else:
+        role_req = "staff"
+
     database[user_new] = {
         "password": pass_aman,
         "wa": wa_new,
         "bio": bio_new,
         "email": email_new,
-        "ig": ig_new
+        "ig": ig_new,
+        "role": "pending",
+        "request_role": role_req,
+        "status": "pending"
     }
     simpan_json(FILE_BOLO, database)
 
     print(f"\n{warna.KUNING}💫selamat, akun kamu berhasil dibuat, sekarang resmi jadi member Kambing! 🐐{warna.RESET}")
     input("\nTekan enter untuk kembali ke halaman login!")
 
+##ini adalah untuk menampilkan dan pengelolaan data user
 def profil_kambing(username):
     while True:
         bersihin(1.5)
+        database = baca_json(FILE_BOLO)
+        role_now = database[username].get("role", "staff")
         print("=============================================")
         print(f"Halo bolo, {warna.BIRU}{username.upper()}{warna.RESET}")
         print("a. lihat profil")
         print("b. ubah data user")
         print("c. ubah password")
+        if role_now == "godmode":
+            print(f"{warna.KUNING}v. Verifikasi Member Baru{warna.RESET}")
+            print(f"{warna.MERAH}x. Hapus Akun Member{warna.RESET}")
         print("d. kembali ke homepage")
         print("=============================================")
 
@@ -126,7 +161,10 @@ def profil_kambing(username):
             print(f"{warna.HIJAU}💬 Whatsapp{warna.RESET} : {user_info['wa']}")
             print(f"📸 Instagram: {user_info['ig']}")
             print(f"⭐ Bio      : {user_info['bio']}")
+            catat_log(username, "mengakses lihat profil")
             input("\nTekan Enter untuk kembali!")
+
+        ##digunakan untuk edit data user
         elif pilihan_profil == "b":
             while True:
                 bersihin()
@@ -139,24 +177,28 @@ def profil_kambing(username):
                     print(f"{warna.HIJAU}💬 Whatsapp{warna.RESET} : {user_info['wa']}")
                     database[username]["wa"] = input("Masukkan WA baru: ")
                     simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"telah mengubah nomor whatsapp {user_info['wa']}")
                     print("✅Nomor Whatsapp berhasil diubah bolo! cusss nge-WA mantan! 🤡")
                     input("\nTekan Enter untuk kembali. . .")
                 elif opsi_edit == "ig":
                     print(f"📸 Instagram: {user_info['ig']}")
                     database[username]["ig"] = input("Masukkan akun instagram baru bolo: ")
                     simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"telah mengubah akun instagram {user_info['ig']}")
                     print("✅Akun IG berhasil diubah bolo! bolo, dilarang stalk mantan! ☝️💀")
                     input("\nTekan Enter untuk kembali. . .")
                 elif opsi_edit == "bio":
                     print(f"⭐ Bio      : {user_info['bio']}")
                     database[username]["bio"] = input("Ketik bio baru kamu yang paling bijak bolo: ")
                     simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"telah mengubah bio {user_info['bio']}")
                     print("✅Bio berhasil diubah, siap mengisi kajian musholla terdekat 🗣️")
                     input("\nTekan Enter untuk kembali. . .")
                 elif opsi_edit == "em":
                     print(f"📧 Email    : {user_info['email']}")
                     database[username]["email"] = input("Ganti email terus, bikin akun smurf lu? yaudah ketik sini: ")
                     simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"telah mengubah email {user_info['email']}")
                     print("✅Email berhasil diubah, karena email lama dipakai slot gacor! 💀💀💀")
                     input("\nTekan Enter untuk kembali. . .")
                 elif opsi_edit == "back":
@@ -164,6 +206,7 @@ def profil_kambing(username):
                 else:
                     print(f"\n{warna.MERAH}SALAH KETIK GOBLOG!! 😹{warna.RESET}")
                     input(f"\nKetik Enter untuk Coba lagi!")
+        ##fungsi ubah password untuk user
         elif pilihan_profil == "c":
             bersihin()
             database = baca_json(FILE_BOLO)
@@ -185,10 +228,69 @@ def profil_kambing(username):
             bersihin()
             print("\nKembali ke Dashboard...")
             break
+        elif pilihan_profil == "v" and role_now == "godmode":
+            while True:
+                bersihin()
+                database = baca_json(FILE_BOLO)
+                daftar_pending = [u for u in database if database[u].get("status") == "pending"]
+
+                print(f"=== {warna.BIRU}🧾 DAFTAR ANTREAN KAMBING BARU 🧾{warna.RESET}  ===")
+                if not daftar_pending:
+                    print(f"{warna.KUNING}Bersih bolo! Gak ada kambing baru yang minta ACC. ✋😌{warna.RESET}")
+                    input("\nTekan Enter untuk kembali...")
+                    break
+                for idx, u_pending in enumerate(daftar_pending):
+                    print(f"{idx + 1}. Username: {u_pending} | mohon role: {database[u_pending].get('request_role')}")
+                print("===========================================")
+
+                pilihan_acc = input("Ketik username yang mau diproses (atau ketik 'back' untuk keluar): ").strip().lower()
+                if pilihan_acc == "back":
+                    break
+                if pilihan_acc in daftar_pending:
+                    bersihin()
+                    print(f"PROSES KAMBING: {pilihan_acc.upper()}")
+                    print(f"Role yang diajukan: {database[pilihan_acc].get('request_role')}")
+                    aksi = input("Mau di-ACC atau TOLAK? (ketik acc / tolak): ").strip().lower()
+
+                    if aksi == "acc":
+                        role_final = database[pilihan_acc].get("request_role", "staff")
+                        database[pilihan_acc]["role"] = role_final
+                        database[pilihan_acc]["status"] = "status"
+                        simpan_json(FILE_BOLO, database)
+                        catat_log(username, f"Meng-ACC akun baru {pilihan_acc} sebagai {role_final}")
+                        print(f"✅ Mantabbb Nyed! Akun {pilihan_acc} resmi aktif jadi {role_final}!")
+                    elif aksi == "tolak":
+                        del database[pilihan_acc]
+                        simpan_json(FILE_BOLO, database)
+                        catat_log(username, f"Menolak Pendaftaran akun {pilihan_acc}")
+                        print("❌ Pendaftaran ditolak dan data dihapus dari antrean!")
+
+                    input("\nTekan Enter untuk lanjut...")
+                else:
+                    print("Username salah atau gak ada di antrean nyedd!! 🤡")
+                    time.sleep(1.5)
+        elif pilihan_profil == "x" and role_now == "godmode":
+            bersihin()
+            print(f"=== {warna.BIRU}🤡 DEPAK MEMBER DARI KANDANG 🤡{warna.RESET}  ===")
+            target_depak = input("Masukkan username member yang mau di kick!: ").strip().lower()
+
+            if target_depak == username:
+                print("Masa mau ngedepak diri sendiri bol?")
+            elif target_depak in database:
+                konfirmasi = input(f"Yakin mau hapus akun {target_depak} ini? ntar nyesel loh 😹 (y/g): ").lower()
+                if konfirmasi == 'y':
+                    del database[target_depak]
+                    simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"Telah menghapus akun {target_depak}")
+                    print("✅Sukses! akun dibanting ke tong sampah!")
+            else:
+                print("Username gak ada mbing!")
+            input("\nTekan Enter untuk kembali...")
         else:
             print(f"\n{warna.MERAH}Ngantuk bolo? 🐼{warna.RESET}")
             input("\nTekan Enter untuk coba lagi ketik yang bener njirr, gue tampol lu wkwkw")
 
+##merupakan menu untuk input surat menyurat inti, untuk def surat keluar masuk memiliki jalur mandiri
 def menu_surat_menyurat(username):
     menu_input_sm = ["SURAT KELUAR", "SURAT MASUK", "KEMBALI KE HOMEPAGE"]
     sorotan_input_sm = 0
@@ -226,6 +328,158 @@ def menu_surat_menyurat(username):
                 time.sleep(1)
                 break
 
+def info_user_kembali(username):
+    sorotan_kembali = 0
+    while True:
+        bersihin()
+        db_user = baca_json(FILE_BOLO)
+        db_inventaris = baca_json(FILE_INVENTARIS)
+
+        semua_log = db_user[username].get("log_pinjem", [])
+        pinjem_aktif = [item for item in semua_log if item["status"] == "DIPINJEM"]
+
+        daftar_menu = pinjem_aktif.copy()
+        daftar_menu.append("BACK")
+
+        print(f"{warna.KUNING}=== 📂 INFO PINJAMAN & PENGEMBALIAN BOLO {username.upper()} ==={warna.RESET}")
+        print("Pilih barang yang mau dikembalikan lalu tekan ENTER!")
+        print("==========================================================")
+
+        if len(daftar_menu) == 1 and daftar_menu[0] == "BACK":
+            print(f"{warna.HIJAU} Bersih mbing! Lu gak punya tanggungan barang! {warna.RESET}")
+            print(f" {warna.KUNING}-->{warna.RESET} {warna.MERAH}[KEMBALI KE MENU INVENTARIS]{warna.RESET}")
+            print("===========================================================================")
+            tombol = msvcrt.getch()
+            if tombol == b'\r' or tombol == 13:
+                break
+            continue
+        for index, item in enumerate(daftar_menu):
+            if item == "BACK":
+                if index == sorotan_kembali:
+                    print(f" {warna.KUNING}-->{warna.MERAH}[KEMBALI KE MENU INVENTARIS].{warna.RESET}")
+                else:
+                    print(f"    {warna.GRIJS}[KEMBALI KE MENU INVENTARIS].{warna.RESET}")
+            else:
+                if index == sorotan_kembali:
+                    print(f" {warna.KUNING}-->{warna.RESET} {warna.BIRU}{item['nama_barang']:<20}{warna.RESET} || Qty:{item['jumlah']:<3} || Tgl Pinjam: {item['waktu_pinjem']}")
+                else:
+                    print(f"    {warna.GRIJS}{item['nama_barang']:<20}{warna.RESET} || Qty:{item['jumlah']:<3} || Tgl Pinjam: {item['waktu_pinjem']}")
+        print("===========================================================================")
+
+        batas_kembali = len(daftar_menu) - 1
+        aksi_kembali, sorotan_kembali = navigasi_kambing(sorotan_kembali, batas_kembali)
+        if aksi_kembali == "ENTER":
+            user_kembaliin = daftar_menu[sorotan_kembali]
+            if user_kembaliin == "BACK":
+                break
+
+            barang_terpilih = user_kembaliin["nama_barang"]
+            jumlah_kembali = user_kembaliin["jumlah"]
+            waktu_sekarang = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+            if barang_terpilih in db_inventaris:
+                db_inventaris[barang_terpilih]["stok"] += jumlah_kembali
+                db_inventaris[barang_terpilih]["dipinjam"] = max(0, db_inventaris[barang_terpilih]["dipinjam"] - jumlah_kembali)
+
+            for item in db_user[username]["log_pinjem"]:
+                if item["nama_barang"] == barang_terpilih and item["waktu_pinjem"] == user_kembaliin["waktu_pinjem"] and item["status"] == "DIPINJEM":
+                    item["status"] = "DIKEMBALIKAN"
+                    item["waktu_kembali"] = waktu_sekarang
+                    break
+
+            simpan_json(FILE_INVENTARIS, db_inventaris)
+            simpan_json(FILE_BOLO, db_user)
+
+            catat_log(username, f"mengembalikan {barang_terpilih}.")
+            print(f"\n{warna.HIJAU}✅ OK WOK! SUKSES NGEMBALIIN, barang ({barang_terpilih}), jumlah kembali ({jumlah_kembali}), pada jam {waktu_sekarang}!{warna.RESET}")
+            time.sleep(2)
+            sorotan_kembali = 0
+
+def pinjam_barang(username):
+    sorotan_pinjem = 0
+    while True:    
+        bersihin()
+        db_inventaris = baca_json(FILE_INVENTARIS)
+        db_user = baca_json(FILE_BOLO)
+        daftar_barang = list(db_inventaris.keys())
+        daftar_barang.append("BACK")
+
+        print(f"{warna.BIRU}=== 📦 FORM PEMINJAMAN 🗃️  ==={warna.RESET}")
+        print("     NAMA BARANG || SISA STOK      ")
+        print("===============================================")
+        if len(daftar_barang) == 1 and daftar_barang[0] == "BACK":
+            print(f"{warna.KUNING}Belum ada barangnya bzirrr! 🐏{warna.RESET}")
+            print(f" {warna.KUNING}-->{warna.RESET} {warna.MERAH}[ KEMBALI KE MENU INVENTARIS]{warna.RESET}")
+            print("===============================================")
+
+            tombol = msvcrt.getch()
+            if tombol == b'\r' or tombol == 13:
+                break
+            continue
+        for index, barang in enumerate(daftar_barang):
+            if barang == "BACK":
+                if index == sorotan_pinjem:
+                    print(f" {warna.KUNING}-->{warna.MERAH}[KEMBALI KE MENU INVENTARIS]{warna.RESET}")
+                else:
+                    print(f"    {warna.GRIJS}[KEMBALI KE MENU INVENTARIS]{warna.RESET}")
+            else:
+                stok_ada = db_inventaris[barang]["stok"]
+                if index == sorotan_pinjem:
+                    print(f" {warna.KUNING}-->{warna.RESET} {warna.BIRU}{barang:<70}{warna.RESET} ||    {stok_ada}")
+                else:
+                    print(f"    {warna.GRIJS}{barang:<70}{warna.RESET} ||   {stok_ada}")
+        print("===============================================")
+
+        batas_pinjem = len(daftar_barang) - 1
+        aksi_pinjem, sorotan_pinjem = navigasi_kambing(sorotan_pinjem, batas_pinjem)
+        if aksi_pinjem == "ENTER":
+            barang_terpilih = daftar_barang[sorotan_pinjem]
+            if barang_terpilih == "BACK":
+                break
+
+            stok_now = db_inventaris[barang_terpilih]["stok"]
+            if stok_now <= 0:
+                print(f"\n{warna.MERAH}Stok {barang_terpilih} habis mbing! maaf ya! 🙏😌{warna.RESET}")
+                time.sleep(1.5)
+                continue
+            try:
+                jumlah_pinjam = int(input(f"\nMau pinjem {barang_terpilih} berapa mbing? (Maks {stok_now}): "))
+            except ValueError:
+                print(f"{warna.MERAH} masukkin angka mbing!! gue gibeng lu wkwkwk 😹{warna.RESET}")
+                time.sleep(1.5)
+                continue
+
+            if jumlah_pinjam <= 0 or jumlah_pinjam > stok_now:
+                print(f"{warna.MERAH}Jumlah input gak valid, gak sesuai stok sekarang!{warna.RESET}")
+                time.sleep(1.5)
+                continue
+
+            time_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+            db_inventaris[barang_terpilih]["stok"] -= jumlah_pinjam
+            db_inventaris[barang_terpilih]["dipinjam"] += jumlah_pinjam
+
+            if "log_pinjem" not in db_user[username]:
+                db_user[username]["log_pinjem"] = []
+
+            db_user[username]["log_pinjem"].append({
+                "nama_barang": barang_terpilih,
+                "jumlah": jumlah_pinjam,
+                "waktu_pinjem": time_now,
+                "waktu_balik": "-",
+                "status": "DIPINJEM"
+            })
+
+            simpan_json(FILE_INVENTARIS, db_inventaris)
+            simpan_json(FILE_BOLO, db_user)
+
+            catat_log(username, f"meminjam barang {barang_terpilih} sebanyak {jumlah_pinjam}.")
+            print(f"{warna.HIJAU}✅JOSJIS BOLO! JANGAN LUPA DIKEMBALIKAN YE!!☝️😌{warna.RESET}")
+            time.sleep(1.5)
+            sorotan_pinjem = 0
+
+##menu untuk menambah barang, mengurangi barang, dan meminjam barang
+##info user untuk menampilkan barang apa saja yang dipinjam oleh user tanpa menampilkan detail profil user, hanya menampilkan username pengguna dan waktu peminjaman, pengambilan serta penambahan secara realtime
 def inventaris_kambing(username):
     pilih_menu_inventaris = ["TAMBAH STOK", "AMBIL STOK", "PINJAM BARANG", "INFO USER", "BACK"]
     sorotan_inventaris = 0
@@ -275,6 +529,7 @@ def inventaris_kambing(username):
                     }
 
                 simpan_json(FILE_INVENTARIS, db_inventaris)
+                catat_log(username, f"telah menambahkan barang {nama_barang} sejumlah {jumlah_baru}")
                 print(f"\n{warna.HIJAU}☑ Stok {nama_barang} berhasil diperbarui bolo!{warna.RESET}")
                 input("\nTekan Enter untuk kembali ke menu inventaris...")
             
@@ -310,9 +565,9 @@ def inventaris_kambing(username):
                         else:
                             stok_ada = db_inventaris[barang]["stok"]
                             if index == sorotan_ambil_barang:
-                                print(f" {warna.KUNING}-->{warna.RESET} {warna.BIRU}{barang:<20}{warna.RESET} ||    {stok_ada}")
+                                print(f" {warna.KUNING}-->{warna.RESET} {warna.BIRU}{barang:<60}{warna.RESET} ||    {stok_ada}")
                             else:
-                                print(f"    {warna.GRIJS}{barang:<20}{warna.RESET} ||   {stok_ada}")
+                                print(f"    {warna.GRIJS}{barang:<60}{warna.RESET} ||   {stok_ada}")
                     print("===============================================")
 
                     batas_ambil_barang = len(daftar_barang) - 1
@@ -344,13 +599,17 @@ def inventaris_kambing(username):
                         simpan_json(FILE_INVENTARIS, db_inventaris)
                         simpan_json(FILE_BOLO, db_user)
 
+                        catat_log(username, f"telah mengambil barang {barang_terpilih} sejumlah {jumlah_ambil}")
                         print(f"\n{warna.HIJAU}☑SUKSES PAK! {jumlah_ambil} {barang_terpilih} resmi dicomot! 🐉💨{warna.RESET}")
                         time.sleep(1)
                         sorotan_ambil_barang = 0
-            elif sorotan_inventaris in ["2", "3"]:
-                print("hehehe fitur belum tersedia bolo! 😁maap yak, puter balik dulu")
-                time.sleep(1)
+            elif sorotan_inventaris == 2:
+                pinjam_barang(username)
 
+            elif sorotan_inventaris == 3:
+                info_user_kembali(username)
+
+##menu arsip adalah untuk melihat arsip surat, keluar dan masuk
 def menu_arsip(username):
     pilih_menu = ["SURAT KELUAR", "SURAT MASUK", "KEMBALI KE HOMEPAGE"]
     sorotan_arsip = 0
@@ -458,6 +717,7 @@ def menu_arsip(username):
                             if konfirmasi == "y":
                                 del db_surat[no_surat_chosen]
                                 simpan_json(FILE_SURAT_KELUAR, db_surat)
+                                catat_log(username, f"telah menghapus surat keluar dengan nomor {no_surat}")
                                 print(f"\n{warna.HIJAU}MANTEB BOLO, SUDAH TERHAPUS! KAYAK PERASAANMU KE DIA! 🐐{warna.RESET}")
                                 time.sleep(1.5)
                             else:
@@ -528,6 +788,7 @@ def menu_arsip(username):
                             if konfirmasi == "y":
                                 del db_masuk[no_dipilih]
                                 simpan_json(FILE_SURAT_MASUK, db_masuk)
+                                catat_log(username, f"telah menghapus surat masuk dengan nomor {no_surat}")
                                 print(f"\n{warna.HIJAU}MANTEB BOLO, SUDAH TERHAPUS! KAYAK PERASAANMU KE DIA! 🐐{warna.RESET}")
                                 time.sleep(1.5)
                             else:
@@ -539,9 +800,27 @@ def menu_arsip(username):
                             sorotan = 0
 
             if sorotan_arsip == 2:
+                catat_log(username, "kembali ke halaman utama")
                 print("\nKembali ke Halaman Utama...")
                 break
 
+def lihat_log(username):
+    bersihin()
+    db_log = baca_json(FILE_LOG_GLOBAL)
+    print(f"{warna.KUNING}=== 📃 GLOBAL DATA LOG AKTIVITAS KAMBING 📃  ==={warna.RESET}")
+    print("===============================================================================")
+    print(f"{'WAKTU':<19} | {'USER':<12} | {'AKTIVITAS'}")
+    print("===============================================================================")
+
+    if not db_log or len(db_log) == 0:
+        print(" Belum ada catatan aktivitas dari kambing manapun, belum ada yang masuk/keluar kandang")
+    else:
+        for log in db_log[::-1]:
+            print(f"{log['waktu']} | {log['user']:<12} | {log['aktivitas']}")
+
+    print("===============================================================================")
+    input("\nTekan Enter untuk kembali ke dashboard utama...")
+##menu utama aplikasi
 def binnenstad_homepage(username):
     while True:
         bersihin(1)
@@ -557,8 +836,7 @@ def binnenstad_homepage(username):
         if pilihan == "1":
             menu_arsip(username)
         elif pilihan == "2":
-            print(f"\nfitur belum ada hehehehe")
-            input("\nTekan enter untuk kembali ke home!")
+            lihat_log(username)
         elif pilihan == "3":
             menu_surat_menyurat(username)
             msvcrt.getch() if msvcrt.kbhit() else None
@@ -596,7 +874,12 @@ def halaman_login():
                     pass_aman = enkripsi_hatimu(password)
 
                     if username in database and database[username]["password"] == pass_aman:
+                        if database[username].get("status", "active") == "pending":
+                            print(f"\n{warna.MERAH}☠️ AKUN BELUM DI ACC MBING! ☠️")
+                            input(f"\nTekan Enter untuk kembali")
+                            continue
                         print("\nLogin Berhasil! Selamat datang di Binnenstad School.")
+                        catat_log(username, "Telah masuk ke sistem(login)")
                         time.sleep(1)
                         binnenstad_homepage(username)
                         while msvcrt.kbhit():

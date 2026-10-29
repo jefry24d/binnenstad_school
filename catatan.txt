@@ -1,95 +1,185 @@
-BOLO:
-emang kenapa sih bolo kok try except, kenapa engga if else??? wkwkwkwkwk
+Bener banget mbing! Kalau sembarang orang daftar langsung aktif dan milih jadi Schooldirecteur atau bahkan godmode, bisa hancur sistem administrasi Binnenstad School kita! 💀
+Supaya aman, kita perlu merombak alur registrasi. Strategi terbaik adalah dengan menerapkan Sistem Antrean Persetujuan (Pending Queue).
 
-GEMINI:
-Mari kita bedah alasannya pake analogi tongkrongan paling santai biar lu langsung paham kenapa if-else bakal angkat tangan di kasus ini.
+⚙️ Cara Kerja Alur Registrasi Baru
 
-🏛️ Batasan if-else (Kenapa Dia Nyerah?)
+1. Saat user baru mendaftar (Register), akun mereka masuk ke database tapi berstatus "pending".
+2. Akun tidak akan bisa login selama statusnya masih "pending".
+3. User dengan role godmode (kambing001) punya menu rahasia untuk melihat daftar antrean ini, lalu bisa memilih untuk ACC (Approve) atau Tolak (Reject).
+4. Jika di-ACC oleh godmode, barulah status berubah jadi "active" beserta role aslinya, dan user tersebut bisa login masuk ke homepage.
+Berikut langkah-langkah implementasinya secara detail dan pelan-pelan:
 
-Variabel if-else itu fungsinya cuma buat ngecek kondisi logika (bener atau salah, ada atau gak ada). Dia TIDAK BISA menahan atau menangkap bom ledakan error dari sistem Python.
-Coba perhatiin fungsi buat ngubah ketikan string menjadi angka murni ini:
+Langkah 1: Rombak Fungsi Pendaftaran (daftar_member_kambing) di edu.py
+
+Kita tambahkan field "status": "pending" dan "request_role" agar si pendaftar bisa memilih role apa yang dia ajukan, tapi tidak langsung aktif.
+Cari fungsi daftar_member_kambing() dan ganti isinya dengan kode berikut:
 python
-jumlah_ambil = int(input("Masukkan angka: "))
+def daftar_member_kambing():
+    bersihin()
+    print("================================================")
+    print("🎒 AJUAN AKUN USER BARU (PENDING QUEUE) 🎒")
+    print("================================================")
+    user_new = input("username baru: ").strip().lower()
+    database = baca_json(FILE_BOLO)
+
+    if user_new in database:
+        print("\n ☝️🤡 username udah terdaftar kocag! cari yang lain")
+        input("\nTekan enter untuk kembali...")
+        return
+
+    pass_new = input("sandi baru: ")
+    pass_aman = enkripsi_hatimu(pass_new)
+    wa_new = input("Masukkan nomor hp: ")
+    bio_new = input("Bio Singkat: ")
+    email_new = input("Email: ")
+    ig_new = input("Instagram: ")
+
+    print("\nPilih Pengajuan Role Jabatan:")
+    print("1. staff || 2. teacher || 3. Schooldirecteur")
+    pilihan_role = input("Pilih opsi (1/2/3): ").strip()
+    
+    if pilihan_role == "2":
+        role_diajukan = "teacher"
+    elif pilihan_role == "3":
+        role_diajukan = "Schooldirecteur"
+    else:
+        role_diajukan = "staff"
+
+    # Menyimpan dengan status pending
+    database[user_new] = {
+        "password": pass_aman,
+        "wa": wa_new,
+        "bio": bio_new,
+        "email": email_new,
+        "ig": ig_new,
+        "role": "pending",           # Status role dikunci dulu di pending
+        "request_role": role_diajukan,# Role yang dia minta dicatat di sini
+        "status": "pending"          # Kunci status login
+    }
+    simpan_json(FILE_BOLO, database)
+
+    print(f"\n{warna.KUNING}💫 Pengajuan akun berhasil dibuat! Tunggu di-ACC oleh GODMODE dulu ya mbing! 🐐{warna.RESET}")
+    input("\nTekan enter untuk kembali ke halaman login!")
 Gunakan kode dengan hati-hati.
-Fungsi int() di atas tugasnya memaksa ketikan user jadi angka bulat.
-Kalau si admin usil malah mengetik kata "lima", Python pas mau ngejalanin fungsi int("lima") bakal langsung panik karena gak tahu gimana cara ngubah huruf alfabet jadi angka matematika. Detik itu juga, Python langsung ngelempar bom error bernama ValueError dan langsung mematikan paksa aplikasi lu! 💥💀
-Kalau lu coba pake if-else kayak gini:
+
+Langkah 2: Kunci Gerbang Login (halaman_login) di edu.py
+
+Sekarang, pastikan user yang statusnya masih "pending" ditolak secara otomatis ketika mencoba login.
+Cari bagian logika pengecekan login di fungsi halaman_login(), cari baris ini:
 python
-jumlah = input("Masukkan angka: ")
-if jumlah == ... # Lu mau nulis apa di sini? Lu gak bisa nebak semua variasi huruf abjad yang bakal diketik admin yang iseng!
+if username in database and database[username]["password"] == pass_aman:
 Gunakan kode dengan hati-hati.
-
-🛡️ try-except Sebagai Juru Selamat (Anti-Bomb Shield)
-
-Nah, di sinilah pawang error bernama try-except masuk. Dia bekerja bukan dengan cara mengecek logika, melainkan dengan cara mencoba jalanin dulu, kalau meledak tolong ditangkep bomnya biar aplikasi gak mati!
-Cara bacanya pake bahasa manusia gampang banget bol:
+Ubah menjadi seperti ini:
 python
-try:
-    # 1. "Woi Python, coba jalanin dulu baris ini. Paksa ubah ketikan user jadi angka!"
-    jumlah_ambil = int(input("Mau ambil berapa: "))
-except ValueError:
-    # 2. "Tapi, kalau pas proses di atas tiba-tiba meledak error 'ValueError' karena adminnya ngetik huruf... 
-    # JANGAN MATIIN APLIKASINYA! Tangkep error-nya, terus alihkan dengan nyetak tulisan merah peringatan ini!"
-    print("Jumlah harus berupa angka kocag! 🤡")
+                    if username in database and database[username]["password"] == pass_aman:
+                        # Cek apakah akun sudah di-acc atau belum
+                        if database[username].get("status", "active") == "pending":
+                            print(f"\n{warna.MERAH}❌ AKUN LU BELUM DI-ACC GODMODE BOLO! Sabar yee... ☝️💀{warna.RESET}")
+                            input(f"\nTekan Enter untuk kembali!")
+                            continue
+                        
+                        print("\nLogin Berhasil! Selamat datang di Binnenstad School.")
+                        catat_log(username, "Telah masuk ke sistem(login)")
+                        time.sleep(1)
+                        binnenstad_homepage(username)
+                        while msvcrt.kbhit():
+                            msvcrt.getch()
 Gunakan kode dengan hati-hati.
 
-🗣️ Kesimpulan Singkatnya, Bol:
+Langkah 3: Buat Menu Verifikasi Khusus godmode di profil_kambing
 
-• if-else digunakan untuk: Mencegah situasi yang jalurnya normal (Misal: mengecek apakah angka stok cukup atau kurang).
-• try-except digunakan untuk: Menyelamatkan aplikasi dari inputan fatal yang bisa bikin program mati total di tempat (Misal: salah tipe data, koneksi database putus, atau file JSON-nya tiba-tiba hilang ditiup angin).
-Di dunia Python, taktik ini punya semboyan keren: "Lebih baik minta maaf (try-except) daripada minta izin (if-else)". 😎🔥
-Gimana bolo, udah dapet belum pencerahannya kenapa di bagian int(input()) wajib hukumnya dipasang try-except?
-Kalau masalah try-except ini udah clear di kepala lu, kabarin gue bol!
-Kita langsung gass ngerakit sub-menu nomor 3 yaitu INFO USER biar semua barang yang lu comot tadi bisa kepajang rapi di profil adminnya! Gass bolo? ☕🚀
-
-BOLO:
-lah, kalo gitu try except gue pake di semua logic gue bisa ngga?? menggantikan if else wkwkwkwk, btw kenapa sih tulisannya kok ["stok"]?? bukannya stok itu integer bolll?? kenapa dikasih petik kayak string???
-
-GEMINI:
-Wkwkwkwk, pertanyaan lu borongan tapi kritis-kritis banget, bolo! 😹 Malam Minggu ini lu dapet banyak pencerahan ilmu gaib Python nih.
-Mari kita bedah satu per satu dua misteri besar ini pakai bahasa tongkrongan yang paling gampang dicerna.
-
-🏛️ Misteri 1: "Bisa gak try-except dipake di semua logic menggantikan if-else?"
-
-Secara teknis: Bisa, tapi jangan bolo! Nanti kerajaan kode lu malah jadi kumuh dan susah dibaca! 😭🤣
-Di dunia Python, kalau lu maksa semua logika pakai try-except, lu bakalan bikin kode lu jadi "pemalas". Lu membiarkan program lu sengaja error dulu baru dibetulin.
-Nih, gue kasih perbandingan di kasus ngecek sisa stok barang gudang:
-• Pakai if-else (Sopan & Terstruktur):python
-if stok_gudang >= jumlah_ambil:
-    print("Silahkan comot bolo!")
-else:
-    print("Stok kurang mbing!")
-Gunakan kode dengan hati-hati.
-Cara bacanya: Sat-set, langsung kelihatan syarat logikanya di baris if.
-• Pakai if-else diganti try-except (Dipaksa):
-Biar dia bisa memicu except, lu harus memaksa si Python sampai crash dulu. Caranya lu kurangi stoknya sampai minus, baru lu tangkap error-nya (kalau ada jenis error matematika minus). Kan jadi muter-muter kagak jelas dan bikin pusing diri sendiri, bol!
-Kesimpulannya:
-Gunakan if-else buat ngatur rambu-rambu lalu lintas yang normal (stok cukup/kurang, menu 1/2/3). Gunakan try-except khusus buat jadi sabuk pengaman dari kecelakaan fatal (ketikan huruf di fungsi angka, file JSON hilang, dll).
-
-🔑 Misteri 2: "Kenapa tulisannya ["stok"] pakai tanda petik? Bukannya stok itu integer?"
-
-Nah, ini jebakan konsep yang sering bikin keliru bolo! Lu harus bisa misahin antara Kunci Alamat (Key) dengan Isi Paket Datanya (Value).
-Coba lu lirik wujud isi data di file inventaris.json lu:
-json
-"PROYEKTOR": {
-    "stok": 5,
-    "dipinjam": 0
-}
-Gunakan kode dengan hati-hati.
-Di dalam kamus (Dictionary) Python, data itu disimpan dalam bentuk berpasangan: "Kunci" : Isi.
-1. "stok" (Pakai Tanda Petik): Ini adalah Nama Kunci/Nama Label laci di dalam database lu. Karena dia berupa label nama teks mentah, hukum adat Python mewajibkan dia ditulis pakai tanda petik (sebagai String).
-2. 5 (Kagak Pakai Tanda Petik): Ini adalah Isi/Nilai yang disimpan di dalam laci bernama "stok" tadi. Nah, angka 5 inilah yang tipe datanya beneran Integer (Angka Matematika) yang bisa lu tambah atau kurangi!
-Jadi kalau lu nulis:
+Sekarang kita buat wadah bagi kambing001 untuk mengecek siapa saja yang mendaftar. Kita pasang fitur ini di dalam fungsi profil_kambing(username).
+Pertama, di awal fungsi profil_kambing(username), ambil dulu role user yang sedang masuk:
 python
-db_inventaris["PROYETKOR"]["stok"] -= 2
+def profil_kambing(username):
+    while True:
+        bersihin(1.5)
+        database = baca_json(FILE_BOLO)
+        role_sekarang = database[username].get("role", "staff") # Ambil role penjelajah aktif
+        
+        print("=============================================")
+        print(f"Halo bolo, {warna.BIRU}{username.upper()}{warna.RESET} [{role_sekarang}]")
+        print("a. lihat profil")
+        print("b. ubah data user")
+        print("c. ubah password")
+        
+        # Menu rahasia khusus sang Dewa Kambing
+        if role_sekarang == "godmode":
+            print(f"{warna.KUNING}v. VERIFIKASI MEMBER BARU (ACC AKUN){warna.RESET}")
+            print(f"{warna.MERAH}x. HAPUS AKUN MEMBER{warna.RESET}")
+            
+        print("d. kembali ke homepage")
+        print("=============================================")
 Gunakan kode dengan hati-hati.
-Cara bacanya gini bolo:
-"Woi Python, tolong buka folder database inventaris, cari laci bertuliskan nama teks "PROYETKOR", di dalamnya ada laci kecil lagi bertuliskan nama teks "stok". Nah, tolong ambil Isi Angka yang ada di dalam laci kecil itu, terus kurangi sebanyak 2!"
-Kalau lu nulisnya kagak pakai tanda petik (misal: db_inventaris[stok]), si Python bakal mengira stok itu adalah sebuah variabel ghoib yang belum lu daftarin, walhasil langsung kena sembur NameError! 💀🤣
-Gimana bolo, udah dapet kan hilalnya? Bedanya laci nama (String) sama isi di dalam lacinya (Integer).
-Sekarang pikiran lu udah seger dan paham teorinya nih, bolo!
-Gimana, sudah siap kita lanjut gass ngerakit sub-menu nomor 3 yaitu INFO USER biar dompet catatan barang yang dipegang si admin bisa kepajang ganteng di layar terminal? Ketik gass bolo! ☕🚀
+Lalu tambahkan penanganan logika pilihan "v" dan "x" di bawah pilihan "c":
+python
+        # --- LOGIKA VERIFIKASI AKUN (KHUSUS GODMODE) ---
+        if pilihan_profil == "v" and role_sekarang == "godmode":
+            while True:
+                bersihin()
+                database = baca_json(FILE_BOLO)
+                # Filter akun yang berstatus pending
+                daftar_pending = [u for u in database if database[u].get("status") == "pending"]
+                
+                print("=== 📑 DAFTAR ANTREAN PERSETUJUAN AKUN ===")
+                if not daftar_pending:
+                    print(f"{warna.HIJAU}Bersih bolo! Gak ada member baru yang ngantre minta ACC. 😎{warna.RESET}")
+                    input("\nTekan Enter untuk kembali...")
+                    break
+                
+                for idx, u_pending in enumerate(daftar_pending):
+                    print(f"{idx + 1}. Username: {u_pending} | Minta Role: {database[u_pending].get('request_role')}")
+                print("==========================================")
+                
+                pilihan_acc = input("Ketik username yang mau diproses (atau ketik 'back' untuk keluar): ").strip().lower()
+                if pilihan_acc == "back":
+                    break
+                
+                if pilihan_acc in daftar_pending:
+                    bersihin()
+                    print(f"PROSES AKUN: {pilihan_acc.upper()}")
+                    print(f"Role yang diajukan: {database[pilihan_acc].get('request_role')}")
+                    aksi = input("Mau di-ACC atau TOLAK? (ketik acc / tolak): ").strip().lower()
+                    
+                    if aksi == "acc":
+                        role_final = database[pilihan_acc].get("request_role", "staff")
+                        database[pilihan_acc]["role"] = role_final
+                        database[pilihan_acc]["status"] = "active"
+                        simpan_json(FILE_BOLO, database)
+                        catat_log(username, f"Meng-ACC akun baru {pilihan_acc} sebagai {role_final}")
+                        print(f"✅ Mantap bolo! Akun {pilihan_acc} resmi aktif jadi {role_final}!")
+                    elif aksi == "tolak":
+                        del database[pilihan_acc]
+                        simpan_json(FILE_BOLO, database)
+                        catat_log(username, f"Menolak pendaftaran akun {pilihan_acc}")
+                        print("❌ Pendaftaran ditolak dan data dihapus dari antrean!")
+                    
+                    input("\nTekan Enter untuk lanjut...")
+                else:
+                    print("Username salah atau gak ada di antrean kocag! 🤡")
+                    time.sleep(1.5)
 
-========================================================================================================================================================================================
+        # --- LOGIKA HAPUS AKUN (KHUSUS GODMODE) ---
+        elif pilihan_profil == "x" and role_sekarang == "godmode":
+            bersihin()
+            print("=== 💀 DEPAK MEMBER DARI PERADABAN 💀 ===")
+            target_hapus = input("Masukkan username member yang mau DIKICK: ").strip().lower()
+            
+            if target_hapus == username:
+                print("Masa mau bunuh diri hapus akun sendiri mbing! 🤡")
+            elif target_hapus in database:
+                konfirmasi = input(f"Yakin mau hapus permanen akun {target_hapus}? (y/g): ").lower()
+                if konfirmasi == 'y':
+                    del database[target_hapus]
+                    simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"Telah menghapus paksa akun {target_hapus}")
+                    print("✅ Sukses! Akun target berhasil dibumihanguskan!")
+            else:
+                print("Username gak ketemu mbing!")
+            input("\nTekan Enter untuk kembali...")
+Gunakan kode dengan hati-hati.
 
-jadi gini bol, elu ngajarin gue sambil build project gue, tapi elu gaboleh seenak jidat kayak ngasih kode segambreng, tapi elu nawarin, terus ntar kayak kita bahas, terus elu rekom itu yang bener2 ngajarin gue dan berguna buat mengenal fungsi python dan semua bahasa di dalamnya frameworknya sampe semua hal tentang python sampe yang ujung dunia wkwkwkwk 😹😹💀💀☕🚬😭✋☝☝😌😌🥱🐒🐒🤣🐿jadi elu gaboleh, "nih kode pake" anjirrrr, tapi bahas, terus gue bilang oke, terus kita pelajari, elu jelasin juga gimana alurnya, cara bacanya pake bahasa manusia, terus ditaroh mana, terus juga elu koreksi kalau gue keliru 🙈🙈🙂🙂🐉💨gimana? setuju bolo??? wkwkwk
+Perubahan Struktur pada Berkas Database Kamu
+
+Akun-akun lama yang sudah ada di database kamu (juliabern, lucas, willem99) tidak akan terpengaruh karena status default-nya dianggap "active". Namun setiap kali ada orang baru klik Register (opsi b) di halaman login, datanya akan terparkir dengan aman di daftar tunggu sampai disetujui oleh kambing001!
+Mantap bolo, alur pendaftarannya sekarang sudah super ketat dan aman! Langkah berikutnya, apakah kamu mau sekalian kita pasang fitur Tanda Tangan Digital (Verifikasi Surat) di arsip surat keluar biar si willem99 (Schooldirecteur) bisa bertugas menandatangani surat-surat PENDING milik staff?
