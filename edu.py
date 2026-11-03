@@ -134,6 +134,87 @@ def daftar_member_kambing():
     print(f"\n{warna.KUNING}💫selamat, akun kamu berhasil dibuat, sekarang resmi jadi member Kambing! 🐐{warna.RESET}")
     input("\nTekan enter untuk kembali ke halaman login!")
 
+##untuk mengembalikan password yang telah di enkripsi menjadi dapat dilihat
+def bongkar_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def godmode_organizer(username):
+    while True:
+        bersihin()
+        # Selalu baca database terbaru biar realtime
+        database = baca_json(FILE_BOLO) 
+        
+        print(f"\n{warna.BIRU}---- KELOLA PARA KAMBING (GODMODE) ----{warna.RESET}")
+        print(f"1. Edit {warna.KUNING}Username{warna.RESET} Kambing")
+        print(f"2. Edit {warna.MERAH}Password{warna.RESET} Kambing")
+        print(f"3. {warna.GRIJS}Kembali ke Halaman Profil{warna.RESET}")
+        
+        opsi = input("Pilih menu (1-3): ").strip()
+            
+        if opsi == "1":
+            bersihin()
+            print(f"\n🐼 DAFTAR SELURUH {warna.KUNING}KAMBING DI KANDANG{warna.RESET} 🐼")
+            print("=" * 50)
+            for user_kambing, info in database.items():
+                print(f"Username    : {warna.BIRU}{user_kambing.upper()}{warna.RESET}")
+                print(f"Role        : {info.get('role', '-')}")
+                print(f"Password    : {warna.KUNING}{info.get('password', '-')}{warna.RESET}")
+                print("-" * 50)
+            target = input("Masukkan username yang ingin diubah: ").strip().lower()
+            
+            if target == "" or target == "back":
+                continue
+            
+            if target in database:
+                baru = input("Masukkan username baru: ").strip().lower()
+                if baru == "" or baru == "back":
+                    print("Perubahan dibatalkan bolo!")
+                elif baru in database:
+                    print("\n[x] Username baru udah dipake akun lain mbing! 🐐")
+                else:
+                    # Pindahkan data ke key baru dan hapus key lama
+                    database[baru] = database.pop(target)
+                    simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"mengubah username {target} menjadi {baru}")
+                    print(f"\n{warna.HIJAU}[+] Username berhasil diganti dari '{target}' jadi '{baru}'.{warna.RESET}")
+            else:
+                print("\n[x] Username target gak ada di kandang nyed! 🤡")
+            time.sleep(2)
+            
+        elif opsi == "2":
+            bersihin()
+            print(f"\n🐼 DAFTAR SELURUH {warna.KUNING}KAMBING DI KANDANG{warna.RESET} 🐼")
+            print("=" * 50)
+            for user_kambing, info in database.items():
+                print(f"Username    : {warna.BIRU}{user_kambing.upper()}{warna.RESET}")
+                print(f"Role        : {info.get('role', '-')}")
+                print(f"Password    : {warna.KUNING}{info.get('password', '-')}{warna.RESET}")
+                print("-" * 50)
+            target = input("Masukkan username yang mau diganti passwordnya: ").strip().lower()
+            
+            if target == "" or target == "back":
+                continue
+                
+            if target in database:
+                pwd_baru = input("Masukkan password baru (teks biasa): ").strip()
+                if pwd_baru == "" or pwd_baru.lower() == "back":
+                    print("Perubahan dibatalkan bolo!")
+                else:
+                    # Enkripsi ke SHA-256 sebelum disimpan
+                    database[target]["password"] = enkripsi_hatimu(pwd_baru)
+                    simpan_json(FILE_BOLO, database)
+                    catat_log(username, f"mengubah password akun {target}")
+                    print(f"\n{warna.HIJAU}[+] Password si {target} sukses diobrak-abrik! {warna.RESET}")
+            else:
+                print("\n[x] Username target gak ada di kandang nyed! 🤡")
+            time.sleep(2)
+            
+        elif opsi == "3" or opsi.lower() == "back":
+            break
+        else:
+            print(f"\n{warna.MERAH}Salah pencet tombol lu mbing! 😹{warna.RESET}")
+            time.sleep(1.5)
+
 ##ini adalah untuk menampilkan dan pengelolaan data user
 def profil_kambing(username):
     while True:
@@ -148,6 +229,7 @@ def profil_kambing(username):
         if role_now == "godmode":
             print(f"{warna.KUNING}v. Verifikasi Member Baru{warna.RESET}")
             print(f"{warna.MERAH}x. Hapus Akun Member{warna.RESET}")
+            print(f"{warna.MAGENTA}g. Godmode Organizer{warna.RESET}")
         print("d. kembali ke homepage")
         print("=============================================")
 
@@ -271,7 +353,12 @@ def profil_kambing(username):
                     time.sleep(1.5)
         elif pilihan_profil == "x" and role_now == "godmode":
             bersihin()
+            data = baca_json(FILE_BOLO)
+            print(f"\n🐼 [DAFTAR USER]: ")
+            for index, username in enumerate(data.keys(), start=1):
+                print(f"{index}. {username}")
             print(f"=== {warna.BIRU}🤡 DEPAK MEMBER DARI KANDANG 🤡{warna.RESET}  ===")
+            
             target_depak = input("Masukkan username member yang mau di kick!: ").strip().lower()
 
             if target_depak == username:
@@ -286,6 +373,8 @@ def profil_kambing(username):
             else:
                 print("Username gak ada mbing!")
             input("\nTekan Enter untuk kembali...")
+        elif pilihan_profil == "g" and role_now == "godmode":
+            godmode_organizer(username)
         else:
             print(f"\n{warna.MERAH}Ngantuk bolo? 🐼{warna.RESET}")
             input("\nTekan Enter untuk coba lagi ketik yang bener njirr, gue tampol lu wkwkw")
@@ -328,6 +417,7 @@ def menu_surat_menyurat(username):
                 time.sleep(1)
                 break
 
+##fungsi untuk pengembalian barang
 def info_user_kembali(username):
     sorotan_kembali = 0
     while True:
@@ -663,10 +753,16 @@ def menu_arsip(username):
                                 print(f"    {warna.GRIJS}[KEMBALI KE MENU ARSIP]{warna.RESET}")
                         else:
                             info_surat = db_surat[no_surat]
-                            if index == sorotan:
-                                print(f" {warna.KUNING}-->{warna.RESET} {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")
+                            if info_surat.get("status_surat") == "APPROVED":
+                                label_status = f"{warna.HIJAU}[ACC]{warna.RESET}"
                             else:
-                                print(f"    {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")                        
+                                label_status = f"{warna.MERAH}[PEN]{warna.RESET}"
+
+                            nama_penerima = info_surat.get('nama', info_surat.get('nama_siswa', 'Tanpa Nama'))
+                            if index == sorotan:
+                                print(f" {warna.KUNING}-->{warna.RESET} {label_status} {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")
+                            else:
+                                print(f"    {label_status} {no_surat} || {info_surat.get('nama', info_surat.get('nama_siswa'))} || {info_surat['pembuat']}")                        
 
                     print("===================================================================================")
                     batas_menu = len(daftar_kambing) -1
@@ -678,38 +774,71 @@ def menu_arsip(username):
                             print("Loading...")
                             break
                         else:
-                            bersihin()
-                            info_surat = db_surat[no_surat_chosen]
+                            while True:
+                                bersihin()
+                                db_surat = baca_json(FILE_SURAT_KELUAR)
+                                info_surat = db_surat[no_surat_chosen]
 
-                            print(f"🌺======     {info_surat['jenis_surat'].upper()}       =======🌺")
-                            print(f"NOMOR SURAT: {warna.KUNING}{no_surat_chosen}{warna.RESET}")
-                            print("===============================================")
-                            if "siswa" in info_surat['jenis_surat'].lower() or "STS" in no_surat_chosen:
-                                label_posisi = "Kelas"
-                            else:
-                                label_posisi = "Jabatan"
-                            nama_penerima = info_surat.get('nama', info_surat.get('nama_siswa', 'Tanpa Nama'))
-                            data_pendukung = info_surat.get('sub_data', info_surat.get('kelas', 'Tanpa Data'))
-                            print(f"Nama                : {nama_penerima}")
-                            print(f"{label_posisi:<16}  : {data_pendukung}")
-                            if "rekomendasi" in info_surat['jenis_surat'].lower():
-                                print("yang bertanda tangan di bawah ini:")
-                                print("Nama             : Willem van Limburg")
-                                print("Jabatan          : Binnenstad Schooldirecteur")
-                                print("Alamat           : Louis Couperusplein 33, 2514 HP Den Haag, Nederland")
-                                print(f"Diberikan rekomendasi untuk keperluan {info_surat['keperluan']} pada,")
-                            else:
-                                print(f"untuk mengikuti kegiatan {info_surat['keperluan']} pada,")
-                            print(f"hari, tanggal   : {info_surat['hari_tanggal']}")
-                            print(f"waktu           : {info_surat['waktu']}")
-                            print(f"tempat          : {info_surat['tempat']}")
-                            print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
-                            print("Schooldirecteur")
-                            print("Willem van Limburg")
-                            print(f"==============================================")
-                            input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
-                    
+                                database = baca_json(FILE_BOLO)
+                                role_now = database[username].get("role", "staff")
+                                
+                                print(f"🌺======     {info_surat['jenis_surat'].upper()}       =======🌺")
+                                print(f"NOMOR SURAT: {warna.KUNING}{no_surat_chosen}{warna.RESET}")
+                                print(f"STATUS SURAT: " + (f"{warna.HIJAU}APPROVED{warna.RESET}" if info_surat.get('status_surat') == 'APPROVED' else f"{warna.MERAH}PENDING{warna.RESET}"))
+                                print("===============================================")
+                                if "siswa" in info_surat['jenis_surat'].lower() or "STS" in no_surat_chosen:
+                                    label_posisi = "Kelas"
+                                else:
+                                    label_posisi = "Jabatan"
+                                nama_penerima = info_surat.get('nama', info_surat.get('nama_siswa', 'Tanpa Nama'))
+                                data_pendukung = info_surat.get('sub_data', info_surat.get('kelas', 'Tanpa Data'))
+                                print(f"Nama                : {nama_penerima}")
+                                print(f"{label_posisi:<16}  : {data_pendukung}")
+                                if "rekomendasi" in info_surat['jenis_surat'].lower():
+                                    print("yang bertanda tangan di bawah ini:")
+                                    print("Nama             : Willem van Limburg")
+                                    print("Jabatan          : Binnenstad Schooldirecteur")
+                                    print("Alamat           : Louis Couperusplein 33, 2514 HP Den Haag, Nederland")
+                                    print(f"Diberikan rekomendasi untuk keperluan {info_surat['keperluan']} pada,")
+                                else:
+                                    print(f"untuk mengikuti kegiatan {info_surat['keperluan']} pada,")
+                                print(f"hari, tanggal   : {info_surat['hari_tanggal']}")
+                                print(f"waktu           : {info_surat['waktu']}")
+                                print(f"tempat          : {info_surat['tempat']}")
+                                print(f"\nDen Haag, {get_dag()} {get_maand()} {get_jaar()}")
+                                print("Schooldirecteur")
+                                print(f"Digital Sign: {warna.HIJAU}{info_surat.get('ttd_kambing', '-')}{warna.RESET}")
+                                print("Willem van Limburg")
+                                print(f"==============================================")
+
+                                if role_now in ["godmode", "Schooldirecteur"] and info_surat.get("status_surat", "pending") == "pending":
+                                    print(f"{warna.KUNING}MENU ATASAN: Surat ini butuh ttd wedhus!{warna.RESET}")
+                                    acc_surat = input("Mau ACC dan tanda tangani surat ini bwos? (y/g): ").strip().lower()
+                                    if acc_surat == "y":
+                                        db_surat[no_surat_chosen]["status_surat"] = "APPROVED"
+                                        db_surat[no_surat_chosen]["ttd_kambing"] = f"SIGNED BY {username.upper()}"
+                                        simpan_json(FILE_SURAT_KELUAR, db_surat)
+                                        catat_log(username, f"telah menandatangani surat keluar nomor {no_surat_chosen}")
+                                        print(f"\n{warna.HIJAU}✅JOSJIS BOLO, surat sudah ACC! gas ngopi!{warna.RESET}")
+                                        time.sleep(1.5)
+                                    else:
+                                        print("\nSurat dilewati, status masih pending nyot!")
+                                        time.sleep(1)
+                                    break
+                                else:
+                                    input(f"\n{warna.MAGENTA} tekan enter untuk kembali ke arsip surat menyurat!{warna.RESET}")
+                                    break
+                        
                     elif aksi == "DELETE":
+                        ##hanya super admin, kepsek, dan staff bolo yang bisa hapus surat
+                        database = baca_json(FILE_BOLO)
+                        role_now = database[username].get("role", "staff")
+                        if role_now not in ["godmode", "Schooldirecteur", "staff"]:
+                            print(f"\n{warna.MERAH}❌ LU GAK PUNYA HAK AKSES HAPUS NJIR, MAU APE LU?! ✋😌{warna.RESET}")
+                            time.sleep(1.5)
+                            continue
+
+                        ##fungsi delete asli
                         no_surat_chosen = daftar_kambing[sorotan]
 
                         if no_surat_chosen != "BACK":
@@ -868,7 +997,11 @@ def halaman_login():
                     bersihin()
                     print(f"{warna.BIRU}=== LOGIN ==={warna.RESET}")
                     username = input("Username: ").strip().lower()
+                    if username == "" or username.lower() == "back":
+                        break
                     password = input("Password: ")
+                    if password == "" or password.lower() == "back":
+                        break
 
                     database = baca_json(FILE_BOLO)
                     pass_aman = enkripsi_hatimu(password)

@@ -7,7 +7,9 @@
         "hari_tanggal": "Maandag, 19 Oktober 2026",
         "waktu": "van 09.00 tot 12.00 uur 's middags",
         "tempat": "Kampus Leiden Den Haag, Anna van Buerenplein 301, 2595 DG Den Haag",
-        "pembuat": "kambing001"
+        "pembuat": "kambing001",
+        "status_surat": "APPROVED",
+        "ttd_kambing": "SIGNED BY KAMBING001"
     },
     "002/STS/BNS/2026": {
         "jenis_surat": "Surat Tugas Siswa",
@@ -17,7 +19,9 @@
         "hari_tanggal": "21 Januari 2027",
         "waktu": "-",
         "tempat": "Universiteit Twente, Kampstraat 8, 3741 AR Baarn",
-        "pembuat": "kambing001"
+        "pembuat": "kambing001",
+        "status_surat": "APPROVED",
+        "ttd_kambing": "SIGNED BY WILLEM99"
     },
     "003/STS/BNS/2026": {
         "jenis_surat": "Surat Tugas Siswa",
@@ -47,7 +51,9 @@
         "hari_tanggal": "Mandaag, 26 Oktober 2026",
         "waktu": "Van 10.00 tot en met 14.00 uur",
         "tempat": "School of Arts and Humanities, University of Cambridge, Silver Street, Cambridge, CB3 9EP,",
-        "pembuat": "juliabern"
+        "pembuat": "juliabern",
+        "status_surat": "APPROVED",
+        "ttd_kambing": "SIGNED BY WILLEM99"
     },
     "006/SR-S/BNS/2026": {
         "jenis_surat": "Surat Rekomendasi Siswa",

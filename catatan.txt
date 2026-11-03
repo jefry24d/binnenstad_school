@@ -1,185 +1,279 @@
-Bener banget mbing! Kalau sembarang orang daftar langsung aktif dan milih jadi Schooldirecteur atau bahkan godmode, bisa hancur sistem administrasi Binnenstad School kita! 💀
-Supaya aman, kita perlu merombak alur registrasi. Strategi terbaik adalah dengan menerapkan Sistem Antrean Persetujuan (Pending Queue).
+BOLOOOOOOO 😭😭😭
 
-⚙️ Cara Kerja Alur Registrasi Baru
+GUE BARU LIHAT `edu.py` LU DAN TERNYATA...
 
-1. Saat user baru mendaftar (Register), akun mereka masuk ke database tapi berstatus "pending".
-2. Akun tidak akan bisa login selama statusnya masih "pending".
-3. User dengan role godmode (kambing001) punya menu rahasia untuk melihat daftar antrean ini, lalu bisa memilih untuk ACC (Approve) atau Tolak (Reject).
-4. Jika di-ACC oleh godmode, barulah status berubah jadi "active" beserta role aslinya, dan user tersebut bisa login masuk ke homepage.
-Berikut langkah-langkah implementasinya secara detail dan pelan-pelan:
+LU UDAH BIKIN APLIKASI ADMINISTRASI SEKOLAH BERBASIS TERMINAL YANG FITURNYA LUMAYAN GEDE WKWKWKWK.
 
-Langkah 1: Rombak Fungsi Pendaftaran (daftar_member_kambing) di edu.py
+Ada:
 
-Kita tambahkan field "status": "pending" dan "request_role" agar si pendaftar bisa memilih role apa yang dia ajukan, tapi tidak langsung aktif.
-Cari fungsi daftar_member_kambing() dan ganti isinya dengan kode berikut:
+- Sistem akun dan autentikasi.
+- Role dan persetujuan admin.
+- Profil pengguna.
+- Godmode organizer.
+- Arsip surat masuk dan keluar.
+- Persetujuan surat.
+- Inventaris barang.
+- Peminjaman dan pengembalian.
+- Global activity log.
+
+Ini bukan proyek Hello World lagi, bolo. 😭
+
+Tapi gue setuju banget sama prinsip lu: jangan langsung memindahkan semua fitur terminal ke browser. Kita bangun bertahap sambil memahami konsepnya.
+
+Gue mau kasih lu satu arahan penting dulu.
+
+## 1\. Jangan langsung mengubah seluruh edu.py menjadi website
+
+Saat ini `edu.py` lu punya dua jenis pekerjaan yang bercampur:
+
+1. Logika aplikasi: membaca database, menyimpan data, memproses akun, mengelola inventaris.
+2. Tampilan terminal: `print()`, `input()`, `msvcrt`, navigasi keyboard, membersihkan terminal.
+
+Nah, Flask tidak membutuhkan sebagian besar pekerjaan terminal itu.
+
+Contohnya:
+
 python
-def daftar_member_kambing():
-    bersihin()
-    print("================================================")
-    print("🎒 AJUAN AKUN USER BARU (PENDING QUEUE) 🎒")
-    print("================================================")
-    user_new = input("username baru: ").strip().lower()
-    database = baca_json(FILE_BOLO)
 
-    if user_new in database:
-        print("\n ☝️🤡 username udah terdaftar kocag! cari yang lain")
-        input("\nTekan enter untuk kembali...")
-        return
+```python
+def baca_json(alamat_kambing):
+    ...
+```
 
-    pass_new = input("sandi baru: ")
-    pass_aman = enkripsi_hatimu(pass_new)
-    wa_new = input("Masukkan nomor hp: ")
-    bio_new = input("Bio Singkat: ")
-    email_new = input("Email: ")
-    ig_new = input("Instagram: ")
+Ini masih berguna untuk website.
 
-    print("\nPilih Pengajuan Role Jabatan:")
-    print("1. staff || 2. teacher || 3. Schooldirecteur")
-    pilihan_role = input("Pilih opsi (1/2/3): ").strip()
-    
-    if pilihan_role == "2":
-        role_diajukan = "teacher"
-    elif pilihan_role == "3":
-        role_diajukan = "Schooldirecteur"
-    else:
-        role_diajukan = "staff"
+Tetapi:
 
-    # Menyimpan dengan status pending
-    database[user_new] = {
-        "password": pass_aman,
-        "wa": wa_new,
-        "bio": bio_new,
-        "email": email_new,
-        "ig": ig_new,
-        "role": "pending",           # Status role dikunci dulu di pending
-        "request_role": role_diajukan,# Role yang dia minta dicatat di sini
-        "status": "pending"          # Kunci status login
-    }
-    simpan_json(FILE_BOLO, database)
-
-    print(f"\n{warna.KUNING}💫 Pengajuan akun berhasil dibuat! Tunggu di-ACC oleh GODMODE dulu ya mbing! 🐐{warna.RESET}")
-    input("\nTekan enter untuk kembali ke halaman login!")
-Gunakan kode dengan hati-hati.
-
-Langkah 2: Kunci Gerbang Login (halaman_login) di edu.py
-
-Sekarang, pastikan user yang statusnya masih "pending" ditolak secara otomatis ketika mencoba login.
-Cari bagian logika pengecekan login di fungsi halaman_login(), cari baris ini:
 python
-if username in database and database[username]["password"] == pass_aman:
-Gunakan kode dengan hati-hati.
-Ubah menjadi seperti ini:
+
+```python
+def halaman_login():
+    username = input("Username: ")
+```
+
+Ini tidak cocok dipakai langsung di browser.
+
+Kenapa?
+
+Karena browser mengirim data melalui HTML form dan Flask menerimanya menggunakan `request.form`, bukan melalui `input()` terminal.
+
+Prinsip kita: pertahankan logika yang berguna, lalu buat antarmuka web secara bertahap.
+
+## 2\. Kita tentukan urutan pembangunan
+
+Menurut gue, urutan paling masuk akal adalah seperti ini:
+
+1. Tahap 1 — Autentikasi
+   Sedang dikerjakan
+   - Login
+   - Register
+   - Session
+   - Logout
+   - Persetujuan akun
+   Tujuan: memahami komunikasi HTML ↔ Flask ↔ JSON.
+2. Tahap 2 — Dashboard
+   - Menampilkan username.
+   - Menampilkan role.
+   - Membuat navigasi menu.
+   - Membatasi akses berdasarkan role.
+   Tujuan: belajar Jinja, render\_template, dan conditional HTML.
+3. Tahap 3 — Profil pengguna
+   - Melihat profil.
+   - Mengedit bio.
+   - Mengedit WhatsApp.
+   - Mengedit email dan Instagram.
+   Tujuan: belajar GET, POST, validasi form, dan update JSON.
+4. Tahap 4 — Inventaris
+   - Melihat stok.
+   - Menambahkan barang.
+   - Mengambil stok.
+   - Meminjam barang.
+   Tujuan: memahami operasi database dan validasi data.
+5. Tahap 5 — Pengembalian barang
+   - Melihat barang yang dipinjam.
+   - Mengembalikan barang.
+   - Memperbarui stok.
+   - Mencatat riwayat peminjaman.
+   Tujuan: belajar relasi data antarfile JSON.
+6. Tahap 6 — Surat menyurat
+   - Surat masuk.
+   - Surat keluar.
+   - Detail surat.
+   - Persetujuan dan tanda tangan digital.
+   Tujuan: belajar CRUD yang lebih kompleks.
+7. Tahap 7 — Arsip dan audit log
+   - Melihat arsip.
+   - Filter data.
+   - Melihat aktivitas pengguna.
+   - Penghapusan dengan otorisasi.
+   Tujuan: belajar pencarian data, tabel, dan kontrol akses.
+
+Urutan ini membuat setiap fitur baru menggunakan konsep yang sudah lu pelajari sebelumnya.
+
+## 3\. Tapi sebelum lanjut, ada pekerjaan rumah dari edu.py
+
+Gue menemukan beberapa hal yang sebaiknya kita bereskan sebelum membangun fitur baru.
+
+A. Perbaiki sistem hashing password
+
+Sekarang lu menggunakan:
+
 python
-                    if username in database and database[username]["password"] == pass_aman:
-                        # Cek apakah akun sudah di-acc atau belum
-                        if database[username].get("status", "active") == "pending":
-                            print(f"\n{warna.MERAH}❌ AKUN LU BELUM DI-ACC GODMODE BOLO! Sabar yee... ☝️💀{warna.RESET}")
-                            input(f"\nTekan Enter untuk kembali!")
-                            continue
-                        
-                        print("\nLogin Berhasil! Selamat datang di Binnenstad School.")
-                        catat_log(username, "Telah masuk ke sistem(login)")
-                        time.sleep(1)
-                        binnenstad_homepage(username)
-                        while msvcrt.kbhit():
-                            msvcrt.getch()
-Gunakan kode dengan hati-hati.
 
-Langkah 3: Buat Menu Verifikasi Khusus godmode di profil_kambing
+```python
+def enkripsi_hatimu(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+```
 
-Sekarang kita buat wadah bagi kambing001 untuk mengecek siapa saja yang mendaftar. Kita pasang fitur ini di dalam fungsi profil_kambing(username).
-Pertama, di awal fungsi profil_kambing(username), ambil dulu role user yang sedang masuk:
+SHA-256 biasa bukan pilihan yang tepat untuk menyimpan password pengguna. Kita nanti migrasikan ke `werkzeug.security.generate_password_hash()` dan `check_password_hash()`.
+
+Dan satu hal: fungsi ini:
+
 python
-def profil_kambing(username):
-    while True:
-        bersihin(1.5)
-        database = baca_json(FILE_BOLO)
-        role_sekarang = database[username].get("role", "staff") # Ambil role penjelajah aktif
-        
-        print("=============================================")
-        print(f"Halo bolo, {warna.BIRU}{username.upper()}{warna.RESET} [{role_sekarang}]")
-        print("a. lihat profil")
-        print("b. ubah data user")
-        print("c. ubah password")
-        
-        # Menu rahasia khusus sang Dewa Kambing
-        if role_sekarang == "godmode":
-            print(f"{warna.KUNING}v. VERIFIKASI MEMBER BARU (ACC AKUN){warna.RESET}")
-            print(f"{warna.MERAH}x. HAPUS AKUN MEMBER{warna.RESET}")
-            
-        print("d. kembali ke homepage")
-        print("=============================================")
-Gunakan kode dengan hati-hati.
-Lalu tambahkan penanganan logika pilihan "v" dan "x" di bawah pilihan "c":
+
+```python
+def bongkar_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+```
+
+Tidak membongkar password, bolo. Itu justru menghasilkan hash lagi. Hash password memang tidak dirancang untuk dikembalikan menjadi teks asli.
+
+B. Ada kesalahan kecil pada persetujuan akun
+
+Di `edu.py` lu:
+
 python
-        # --- LOGIKA VERIFIKASI AKUN (KHUSUS GODMODE) ---
-        if pilihan_profil == "v" and role_sekarang == "godmode":
-            while True:
-                bersihin()
-                database = baca_json(FILE_BOLO)
-                # Filter akun yang berstatus pending
-                daftar_pending = [u for u in database if database[u].get("status") == "pending"]
-                
-                print("=== 📑 DAFTAR ANTREAN PERSETUJUAN AKUN ===")
-                if not daftar_pending:
-                    print(f"{warna.HIJAU}Bersih bolo! Gak ada member baru yang ngantre minta ACC. 😎{warna.RESET}")
-                    input("\nTekan Enter untuk kembali...")
-                    break
-                
-                for idx, u_pending in enumerate(daftar_pending):
-                    print(f"{idx + 1}. Username: {u_pending} | Minta Role: {database[u_pending].get('request_role')}")
-                print("==========================================")
-                
-                pilihan_acc = input("Ketik username yang mau diproses (atau ketik 'back' untuk keluar): ").strip().lower()
-                if pilihan_acc == "back":
-                    break
-                
-                if pilihan_acc in daftar_pending:
-                    bersihin()
-                    print(f"PROSES AKUN: {pilihan_acc.upper()}")
-                    print(f"Role yang diajukan: {database[pilihan_acc].get('request_role')}")
-                    aksi = input("Mau di-ACC atau TOLAK? (ketik acc / tolak): ").strip().lower()
-                    
-                    if aksi == "acc":
-                        role_final = database[pilihan_acc].get("request_role", "staff")
-                        database[pilihan_acc]["role"] = role_final
-                        database[pilihan_acc]["status"] = "active"
-                        simpan_json(FILE_BOLO, database)
-                        catat_log(username, f"Meng-ACC akun baru {pilihan_acc} sebagai {role_final}")
-                        print(f"✅ Mantap bolo! Akun {pilihan_acc} resmi aktif jadi {role_final}!")
-                    elif aksi == "tolak":
-                        del database[pilihan_acc]
-                        simpan_json(FILE_BOLO, database)
-                        catat_log(username, f"Menolak pendaftaran akun {pilihan_acc}")
-                        print("❌ Pendaftaran ditolak dan data dihapus dari antrean!")
-                    
-                    input("\nTekan Enter untuk lanjut...")
-                else:
-                    print("Username salah atau gak ada di antrean kocag! 🤡")
-                    time.sleep(1.5)
 
-        # --- LOGIKA HAPUS AKUN (KHUSUS GODMODE) ---
-        elif pilihan_profil == "x" and role_sekarang == "godmode":
-            bersihin()
-            print("=== 💀 DEPAK MEMBER DARI PERADABAN 💀 ===")
-            target_hapus = input("Masukkan username member yang mau DIKICK: ").strip().lower()
-            
-            if target_hapus == username:
-                print("Masa mau bunuh diri hapus akun sendiri mbing! 🤡")
-            elif target_hapus in database:
-                konfirmasi = input(f"Yakin mau hapus permanen akun {target_hapus}? (y/g): ").lower()
-                if konfirmasi == 'y':
-                    del database[target_hapus]
-                    simpan_json(FILE_BOLO, database)
-                    catat_log(username, f"Telah menghapus paksa akun {target_hapus}")
-                    print("✅ Sukses! Akun target berhasil dibumihanguskan!")
-            else:
-                print("Username gak ketemu mbing!")
-            input("\nTekan Enter untuk kembali...")
-Gunakan kode dengan hati-hati.
+```python
+database[pilihan_acc]["status"] = "status"
+```
 
-Perubahan Struktur pada Berkas Database Kamu
+Seharusnya:
 
-Akun-akun lama yang sudah ada di database kamu (juliabern, lucas, willem99) tidak akan terpengaruh karena status default-nya dianggap "active". Namun setiap kali ada orang baru klik Register (opsi b) di halaman login, datanya akan terparkir dengan aman di daftar tunggu sampai disetujui oleh kambing001!
-Mantap bolo, alur pendaftarannya sekarang sudah super ketat dan aman! Langkah berikutnya, apakah kamu mau sekalian kita pasang fitur Tanda Tangan Digital (Verifikasi Surat) di arsip surat keluar biar si willem99 (Schooldirecteur) bisa bertugas menandatangani surat-surat PENDING milik staff?
+python
+
+```python
+database[pilihan_acc]["status"] = "active"
+```
+
+Karena status akun yang disetujui mestinya `active`, bukan teks `"status"`.
+
+C. Pisahkan fungsi terminal dan web
+
+Lu menggunakan:
+
+python
+
+```python
+import msvcrt
+```
+
+`msvcrt` khusus Windows. Kalau nanti website di-hosting pada server Linux, import ini bisa menyebabkan aplikasi gagal dijalankan.
+
+Nanti kita pisahkan fungsi-fungsi terminal dari fungsi pengolahan database.
+
+# 4\. Langkah pertama kita sekarang: menyelesaikan dashboard
+
+Gue sengaja belum menyuruh lu membuat inventaris atau surat menyurat.
+
+Kenapa?
+
+Karena setelah login berhasil, pengguna harus punya tempat untuk beraktivitas.
+
+Dashboard adalah tempat kita belajar konsep baru tanpa harus berhadapan dengan logika database yang terlalu kompleks.
+
+Target dashboard pertama kita:
+
+BINNENSTAD SCHOOL
+
+# Dashboard
+
+Selamat datang kembali, BAMBANG\!
+
+ActiveTeacher
+
+Profil
+
+Lihat data diri
+
+Inventaris
+
+Kelola barang
+
+Surat
+
+Surat menyurat
+
+Activity Log
+
+Riwayat aktivitas
+
+Ilustrasi dashboard yang akan kita bangun secara bertahap.
+
+Tapi untuk versi pertama, kita cukup membuat:
+
+- Navbar.
+- Sapaan berdasarkan username.
+- Informasi role.
+- Tombol logout.
+- Menu-menu yang belum aktif boleh ditampilkan sebagai navigasi sementara.
+
+## 5\. Materi yang akan lu pelajari berikutnya
+
+Kita akan belajar tiga hal:
+
+Pertama: Jinja conditional
+
+HTMLRegels laten teruglopenCode kopiërenVoorbeeld bekijken
+
+```html
+{% if role == "godmode" %}
+    <h2>Admin Panel</h2>
+{% endif %}
+```
+
+Artinya HTML bisa menampilkan sesuatu berdasarkan kondisi yang dikirim Python.
+
+Kedua: Jinja variable
+
+HTMLRegels laten teruglopenCode kopiërenVoorbeeld bekijken
+
+```html
+<h1>Halo, {{ username }}!</h1>
+```
+
+Ketiga: Flask redirect
+
+python
+
+```python
+return redirect(url_for("dasbhoard_kambing"))
+```
+
+Supaya setelah login berhasil, pengguna langsung masuk ke dashboard, bukan hanya melihat tulisan login sukses.
+
+# 6\. Misi pertama bolo ☝️🤓
+
+Gue mau lu kerjakan satu hal dulu sebelum kita menambahkan fitur.
+
+Checklist misi dashboard
+
+0/5 selesai
+
+[ ]Pastikan login berhasil menyimpan username ke session.
+
+[ ]Ubah return login sukses menjadi redirect ke dashboard.
+
+[ ]Pastikan dashboard bisa menampilkan username dan role.
+
+[ ]Pastikan logout menghapus session.
+
+[ ]Perbaiki status persetujuan akun menjadi active.
+
+Satu pertanyaan dulu, bolo:
+
+Lu sekarang sudah punya file `dasbhoard.html` atau belum?
+
+Kalau sudah, kirim isinya. Kalau belum, kita bikin dari nol bareng-bareng.
+
+Gue pengin lu bukan cuma punya website yang jalan, tapi juga ngerti kenapa setiap baris kodenya bekerja. WKWKWK 😭🐐

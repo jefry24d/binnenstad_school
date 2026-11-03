@@ -73,13 +73,13 @@
         "role": "Schooldirecteur"
     },
     "bolo12": {
-        "password": "da3477bc0502883be175019d90ee1ca3ddee7aecd1ed66bdd6a376c588d20e94",
+        "password": "2d9eda2e0bca17ff0e534a22259426bcb632b101334e7711edcc8c5a8354d0c0",
         "wa": "088228678813",
         "bio": "makan kacang polong sampe kembung",
         "email": "bolo12@gmail.com",
         "ig": "@bolodewe",
-        "role": "pending",
+        "role": "teacher",
         "request_role": "teacher",
-        "status": "pending"
+        "status": "status"
     }
 }

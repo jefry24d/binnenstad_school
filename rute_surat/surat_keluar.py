@@ -84,10 +84,12 @@ def surat_keluar(username):
             "hari_tanggal": hari_tanggal,
             "waktu": waktu,
             "tempat": tempat,
-            "pembuat": username
+            "pembuat": username,
+            "status_surat": "pending",
+            "ttd_kambing": "-"
         }
         simpan_json(FILE_SURAT_KELUAR, db_surat)
         catat_log(username, f"telah membuat surat keluar dengan nomor {nomor_surat}")
-        print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe!{warna.RESET}")
+        print(f"\n{warna.HIJAU}😗AMAN BOLO! surat tersimpan hehe! menunggu verifikasi/ttd dari atasan.{warna.RESET}")
         input("\nTekan Enter untuk kembali ke menu surat keluar!")
         break
