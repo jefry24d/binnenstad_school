@@ -337,7 +337,7 @@ def profil_kambing(username):
                     if aksi == "acc":
                         role_final = database[pilihan_acc].get("request_role", "staff")
                         database[pilihan_acc]["role"] = role_final
-                        database[pilihan_acc]["status"] = "status"
+                        database[pilihan_acc]["status"] = "active"
                         simpan_json(FILE_BOLO, database)
                         catat_log(username, f"Meng-ACC akun baru {pilihan_acc} sebagai {role_final}")
                         print(f"✅ Mantabbb Nyed! Akun {pilihan_acc} resmi aktif jadi {role_final}!")

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Profil Saya - Binnenstad</title>
+    </head>
+    <body>
+        <h1>🎓PROFIL KAMBING</h1>
+        <h2>{{ username }}</h2>
+        <p>Jabatan: {{ role }}</p>
+        <p>Email: {{ email }}</p>
+        <p>WhatsApp: {{ wa }}</p>
+        <p>Instagram: {{ ig }}</p>
+        <p>Bio: {{ bio }}</p>
+        <hr>
+        <a href="{{ url_for('dashboard_kambing')}}">
+            Kembali ke Main Menu
+        </a>
+    </body>
+</html>

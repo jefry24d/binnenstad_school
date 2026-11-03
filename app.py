@@ -4,8 +4,8 @@ from edu import enkripsi_hatimu, baca_json, simpan_json, FILE_INVENTARIS, FILE_B
 app = Flask(__name__)
 app.secret_key = "kambing_marinasi_sangat_rahasia_bolo"
 
-@app.route("/dasbhoard_kambing")
-def dasbhoard_kambing():
+@app.route("/dashboard_kambing")
+def dashboard_kambing():
     if "username" not in session:
         return redirect(url_for("homepage_login"))
 
@@ -13,7 +13,26 @@ def dasbhoard_kambing():
     db_kambing = baca_json(FILE_BOLO)
     role_now = db_kambing[username].get("role", "staff")
 
-    return render_template("dasbhoard.html", username=username, role=role_now)
+    return render_template("dashboard.html", username=username, role=role_now)
+
+@app.route("/profil_kambing")
+def profil_kambing():
+    if "username" not in session:
+        return redirect(url_for("homepage_login"))
+
+    username = session["username"]
+    db_kambing = baca_json(FILE_BOLO)
+    user_data = db_kambing[username]
+
+    return render_template(
+        "profil.html",
+        username=username,
+        role=user_data.get("role", "staff"),
+        email=user_data.get("email", "-"),
+        wa=user_data.get("wa", "-"),
+        ig=user_data.get("ig", "-"),
+        bio=user_data.get("bio", "-")
+    )
 
 @app.route("/logout")
 def logout():
@@ -36,7 +55,7 @@ def proses_login():
             return "<h1>❌ Login Gagal Bolo! Akun kamu sedang menunggu persetujuan!🤡</h1>"
         catat_log(user_type, "Telah masuk ke sistem(login)")
         session["username"] = user_type
-        return f"<h1>☝️🤓 Login Sukses! Selamat Datang Mbinggg, {user_type.upper()}!!</h1>"
+        return redirect(url_for("dashboard_kambing"))
     else:
         catat_log(user_type, "Gagal login")
         return "<h1>❌ Login Gagal Bolo! Username atau Password yang kamu masukkan salah!🤡</h1>"

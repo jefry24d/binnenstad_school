@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard - Binnenstad School</title>
+    </head>
+    <body>
+        <h1>🐐 BINNENSTAD SCHOOL 🎓</h1>
+        <h2>Selamat Datang, {{ username }}!</h2>
+        <p>Jabatan: {{ role }}</p>
+        <hr>
+        <h3>Main Menu</h3>
+        <ul>
+            <li>Arsip Surat</li>
+            <li>Surat Menyurat</li>
+            <li>Inventaris</li>
+            <li>
+                <a href="{{ url_for('profil_kambing') }}">
+                    Profil Saya
+                </a>
+            </li>
+            <li>Activity Log</li>
+        </ul>
+        <hr>
+        <a href="/logout">Logout</a>
+    </body>
+</html>

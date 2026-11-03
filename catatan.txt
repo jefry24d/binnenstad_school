@@ -1,279 +1,156 @@
-BOLOOOOOOO 😭😭😭
-
-GUE BARU LIHAT `edu.py` LU DAN TERNYATA...
-
-LU UDAH BIKIN APLIKASI ADMINISTRASI SEKOLAH BERBASIS TERMINAL YANG FITURNYA LUMAYAN GEDE WKWKWKWK.
-
-Ada:
-
-- Sistem akun dan autentikasi.
-- Role dan persetujuan admin.
-- Profil pengguna.
-- Godmode organizer.
-- Arsip surat masuk dan keluar.
-- Persetujuan surat.
-- Inventaris barang.
-- Peminjaman dan pengembalian.
-- Global activity log.
-
-Ini bukan proyek Hello World lagi, bolo. 😭
+🐐 KITAB ESTAFET — BINNENSTAD SCHOOL WEB
+1. IDENTITAS & TUJUAN PROJECT
 
-Tapi gue setuju banget sama prinsip lu: jangan langsung memindahkan semua fitur terminal ke browser. Kita bangun bertahap sambil memahami konsepnya.
+User sedang mengembangkan aplikasi administrasi sekolah bernama Binnenstad School, awalnya berbasis Python CLI (terminal), sekarang sedang dipindahkan secara bertahap ke Web menggunakan Flask, HTML, dan Jinja2.
 
-Gue mau kasih lu satu arahan penting dulu.
+Database masih menggunakan file JSON, belum menggunakan SQL.
 
-## 1\. Jangan langsung mengubah seluruh edu.py menjadi website
+Tujuan jangka panjang: memindahkan fitur aplikasi CLI ke web tanpa kehilangan fungsi utama.
 
-Saat ini `edu.py` lu punya dua jenis pekerjaan yang bercampur:
+2. PROFIL PEMBELAJAR
+User masih pemula dalam HTML, Flask, Jinja2, dan pengembangan web.
+Sudah cukup memahami dasar Python dan memiliki project CLI yang relatif besar.
+Belajar sambil membangun project nyata, bukan sekadar teori.
+Gunakan bahasa Indonesia santai, akrab, humoris (gaya "bolo", "kambing", "mbing"), tetapi penjelasan teknis harus akurat.
+Jelaskan alasan setiap kode, fungsi, alur data, dan hubungan antarfile.
+Jangan memberikan terlalu banyak fitur sekaligus.
+Jangan menganggap user sudah memahami konsep yang belum pernah diajarkan.
 
-1. Logika aplikasi: membaca database, menyimpan data, memproses akun, mengelola inventaris.
-2. Tampilan terminal: `print()`, `input()`, `msvcrt`, navigasi keyboard, membersihkan terminal.
+METODE MENGAJAR WAJIB:
 
-Nah, Flask tidak membutuhkan sebagian besar pekerjaan terminal itu.
+Jelaskan konsep terlebih dahulu dengan analogi sederhana.
+Tunjukkan kode secukupnya.
+Jelaskan kode per bagian: apa fungsinya dan mengapa diperlukan.
+Berikan satu langkah praktik.
+Tunggu hasil atau pertanyaan user sebelum naik materi.
+Jangan mengambil alih seluruh project dengan kode jadi tanpa mengajari.
 
-Contohnya:
+User ingin benar-benar memahami apa yang sedang dibangun.
 
-python
+3. KONDISI PROJECT SAAT INI
 
-```python
-def baca_json(alamat_kambing):
-    ...
-```
+Struktur teknologi:
 
-Ini masih berguna untuk website.
+Backend: Python + Flask.
+Frontend: HTML.
+Template engine: Jinja2.
+Database: JSON.
+Session: Flask session.
+Password: SHA-256 melalui fungsi enkripsi_hatimu() (perlu ditingkatkan ke password hashing khusus autentikasi sebelum production).
 
-Tetapi:
+File penting yang sudah diketahui:
 
-python
+app.py — route dan alur aplikasi web.
+edu.py — fungsi utama, database JSON, autentikasi, inventaris, profil, log, dan fitur CLI.
+templates/index.html — halaman login.
+templates/register.html — halaman registrasi.
+templates/dashboard.html — dashboard web.
+templates/profil.html — halaman profil.
+data_kambing/users.json — database pengguna.
 
-```python
-def halaman_login():
-    username = input("Username: ")
-```
+Struktur di atas berdasarkan informasi yang sudah terlihat. Minta user mengonfirmasi jika diperlukan, jangan menganggap seluruh isi file sudah diketahui.
 
-Ini tidak cocok dipakai langsung di browser.
+4. CHECKPOINT TERAKHIR
 
-Kenapa?
+<badge color="success">BERHASIL</badge> Aplikasi Flask sudah berjalan di:
 
-Karena browser mengirim data melalui HTML form dan Flask menerimanya menggunakan `request.form`, bukan melalui `input()` terminal.
+http://127.0.0.1:5000
 
-Prinsip kita: pertahankan logika yang berguna, lalu buat antarmuka web secara bertahap.
+Fitur yang sudah berhasil diuji:
 
-## 2\. Kita tentukan urutan pembangunan
+Halaman login tampil di browser.
+Login berhasil memverifikasi username dan password.
+Session menyimpan username.
+Dashboard menampilkan username dan role.
+Dashboard menggunakan Jinja2.
+Route profil berhasil dijalankan.
+Profil berhasil membaca data pengguna dari users.json.
+Profil menampilkan username, role, email, WhatsApp, Instagram, dan bio.
 
-Menurut gue, urutan paling masuk akal adalah seperti ini:
+Contoh hasil pengujian: user kambing001, role godmode.
 
-1. Tahap 1 — Autentikasi
-   Sedang dikerjakan
-   - Login
-   - Register
-   - Session
-   - Logout
-   - Persetujuan akun
-   Tujuan: memahami komunikasi HTML ↔ Flask ↔ JSON.
-2. Tahap 2 — Dashboard
-   - Menampilkan username.
-   - Menampilkan role.
-   - Membuat navigasi menu.
-   - Membatasi akses berdasarkan role.
-   Tujuan: belajar Jinja, render\_template, dan conditional HTML.
-3. Tahap 3 — Profil pengguna
-   - Melihat profil.
-   - Mengedit bio.
-   - Mengedit WhatsApp.
-   - Mengedit email dan Instagram.
-   Tujuan: belajar GET, POST, validasi form, dan update JSON.
-4. Tahap 4 — Inventaris
-   - Melihat stok.
-   - Menambahkan barang.
-   - Mengambil stok.
-   - Meminjam barang.
-   Tujuan: memahami operasi database dan validasi data.
-5. Tahap 5 — Pengembalian barang
-   - Melihat barang yang dipinjam.
-   - Mengembalikan barang.
-   - Memperbarui stok.
-   - Mencatat riwayat peminjaman.
-   Tujuan: belajar relasi data antarfile JSON.
-6. Tahap 6 — Surat menyurat
-   - Surat masuk.
-   - Surat keluar.
-   - Detail surat.
-   - Persetujuan dan tanda tangan digital.
-   Tujuan: belajar CRUD yang lebih kompleks.
-7. Tahap 7 — Arsip dan audit log
-   - Melihat arsip.
-   - Filter data.
-   - Melihat aktivitas pengguna.
-   - Penghapusan dengan otorisasi.
-   Tujuan: belajar pencarian data, tabel, dan kontrol akses.
+Pernah terjadi TemplateNotFound karena typo nama template. Sudah diselesaikan dengan menyamakan nama file di render_template() dengan file HTML sebenarnya.
 
-Urutan ini membuat setiap fitur baru menggunakan konsep yang sudah lu pelajari sebelumnya.
+Screenshot terakhir menunjukkan halaman profil sudah berhasil tampil.
 
-## 3\. Tapi sebelum lanjut, ada pekerjaan rumah dari edu.py
+5. MATERI YANG SUDAH DIPAHAMI
 
-Gue menemukan beberapa hal yang sebaiknya kita bereskan sebelum membangun fitur baru.
+User sudah diperkenalkan dengan:
 
-A. Perbaiki sistem hashing password
+@app.route() sebagai pintu menuju halaman.
+render_template() untuk membuka template HTML.
+templates/ sebagai folder pencarian template Flask.
+{{ username }} dan {{ role }} untuk menampilkan variabel Jinja2.
+request.form untuk menerima data form (sudah terlihat dalam kode, perlu diperdalam).
+session untuk menyimpan identitas login.
+redirect() dan url_for() untuk navigasi.
+Pengambilan data JSON melalui baca_json().
 
-Sekarang lu menggunakan:
+Jangan mengulang semuanya dari nol. Lanjutkan berdasarkan pemahaman yang sudah ada.
 
-python
+6. LANGKAH BELAJAR BERIKUTNYA
 
-```python
-def enkripsi_hatimu(password):
-    return hashlib.sha256(password.encode()).hexdigest()
-```
+Prioritas terdekat:
 
-SHA-256 biasa bukan pilihan yang tepat untuk menyimpan password pengguna. Kita nanti migrasikan ke `werkzeug.security.generate_password_hash()` dan `check_password_hash()`.
+FITUR EDIT PROFIL
 
-Dan satu hal: fungsi ini:
+User ingin belajar mengubah informasi profil melalui browser dan menyimpan hasilnya ke JSON.
 
-python
+Konsep yang perlu diajarkan:
 
-```python
-def bongkar_password(password):
-    return hashlib.sha256(password.encode()).hexdigest()
-```
+HTML <form>.
+method="POST".
+name pada input HTML dan hubungannya dengan request.form.get().
+Route Flask untuk menerima input.
+Memperbarui data menggunakan baca_json() dan simpan_json().
+Redirect kembali ke halaman profil.
 
-Tidak membongkar password, bolo. Itu justru menghasilkan hash lagi. Hash password memang tidak dirancang untuk dikembalikan menjadi teks asli.
+Setelah fitur ini berhasil, baru lanjut bertahap:
 
-B. Ada kesalahan kecil pada persetujuan akun
+Arsip surat masuk dan keluar.
+Inventaris dan peminjaman.
+Activity Log.
+Fitur administrasi dan hak akses berdasarkan role.
 
-Di `edu.py` lu:
+Jangan langsung membangun seluruh fitur.
 
-python
+7. ATURAN PENTING UNTUK AI PENERUS
 
-```python
-database[pilihan_acc]["status"] = "status"
-```
+JANGAN MENEBAK ISI KODE.
 
-Seharusnya:
+Sebelum melanjutkan implementasi, mintalah file yang relevan dari user.
 
-python
+Untuk melanjutkan fitur Edit Profil, minta terlebih dahulu:
 
-```python
-database[pilihan_acc]["status"] = "active"
-```
+app.py versi terbaru.
+edu.py versi terbaru jika fungsi penyimpanan perlu diperiksa.
+templates/profil.html.
+Jika perlu, templates/dashboard.html untuk memeriksa navigasi.
 
-Karena status akun yang disetujui mestinya `active`, bukan teks `"status"`.
+Jika perlu melihat struktur database, minta contoh users.json dengan password dan informasi pribadi disamarkan.
 
-C. Pisahkan fungsi terminal dan web
+Jangan meminta seluruh project sekaligus jika belum diperlukan.
 
-Lu menggunakan:
+Periksa konsistensi nama route, nama template, nama input HTML, dan struktur JSON berdasarkan file aktual.
 
-python
+Jangan mengganti nama route atau merombak arsitektur tanpa alasan dan penjelasan.
 
-```python
-import msvcrt
-```
+Jika menemukan bug, jelaskan penyebabnya terlebih dahulu sebelum memberikan perbaikan.
 
-`msvcrt` khusus Windows. Kalau nanti website di-hosting pada server Linux, import ini bisa menyebabkan aplikasi gagal dijalankan.
+Utamakan keamanan: jangan menampilkan password, jangan meminta secret key asli, dan jangan menyarankan membagikan data pribadi pengguna.
 
-Nanti kita pisahkan fungsi-fungsi terminal dari fungsi pengolahan database.
+8. PESAN PEMBUKA UNTUK AI PENERUS
 
-# 4\. Langkah pertama kita sekarang: menyelesaikan dashboard
+Halo bolo! Lu sekarang bertugas melanjutkan pembelajaran dan pembangunan project Binnenstad School Web.
 
-Gue sengaja belum menyuruh lu membuat inventaris atau surat menyurat.
+Baca kitab ini terlebih dahulu.
 
-Kenapa?
+Jangan mulai membuat fitur secara membabi buta. User sedang belajar dan ingin memahami setiap langkah, bukan sekadar mendapatkan kode jadi.
 
-Karena setelah login berhasil, pengguna harus punya tempat untuk beraktivitas.
+Checkpoint saat ini: dashboard dan halaman profil sudah berhasil berjalan. Langkah berikutnya adalah belajar membuat fitur Edit Profil.
 
-Dashboard adalah tempat kita belajar konsep baru tanpa harus berhadapan dengan logika database yang terlalu kompleks.
+Mulailah dengan menyapa user secara santai, konfirmasi checkpoint, lalu minta file-file yang diperlukan untuk memeriksa kondisi kode terbaru sebelum memberikan instruksi.
 
-Target dashboard pertama kita:
+Ingat: ajari pemilik kandang cara membangun kandangnya, jangan cuma kasih kandang jadi.
 
-BINNENSTAD SCHOOL
-
-# Dashboard
-
-Selamat datang kembali, BAMBANG\!
-
-ActiveTeacher
-
-Profil
-
-Lihat data diri
-
-Inventaris
-
-Kelola barang
-
-Surat
-
-Surat menyurat
-
-Activity Log
-
-Riwayat aktivitas
-
-Ilustrasi dashboard yang akan kita bangun secara bertahap.
-
-Tapi untuk versi pertama, kita cukup membuat:
-
-- Navbar.
-- Sapaan berdasarkan username.
-- Informasi role.
-- Tombol logout.
-- Menu-menu yang belum aktif boleh ditampilkan sebagai navigasi sementara.
-
-## 5\. Materi yang akan lu pelajari berikutnya
-
-Kita akan belajar tiga hal:
-
-Pertama: Jinja conditional
-
-HTMLRegels laten teruglopenCode kopiërenVoorbeeld bekijken
-
-```html
-{% if role == "godmode" %}
-    <h2>Admin Panel</h2>
-{% endif %}
-```
-
-Artinya HTML bisa menampilkan sesuatu berdasarkan kondisi yang dikirim Python.
-
-Kedua: Jinja variable
-
-HTMLRegels laten teruglopenCode kopiërenVoorbeeld bekijken
-
-```html
-<h1>Halo, {{ username }}!</h1>
-```
-
-Ketiga: Flask redirect
-
-python
-
-```python
-return redirect(url_for("dasbhoard_kambing"))
-```
-
-Supaya setelah login berhasil, pengguna langsung masuk ke dashboard, bukan hanya melihat tulisan login sukses.
-
-# 6\. Misi pertama bolo ☝️🤓
-
-Gue mau lu kerjakan satu hal dulu sebelum kita menambahkan fitur.
-
-Checklist misi dashboard
-
-0/5 selesai
-
-[ ]Pastikan login berhasil menyimpan username ke session.
-
-[ ]Ubah return login sukses menjadi redirect ke dashboard.
-
-[ ]Pastikan dashboard bisa menampilkan username dan role.
-
-[ ]Pastikan logout menghapus session.
-
-[ ]Perbaiki status persetujuan akun menjadi active.
-
-Satu pertanyaan dulu, bolo:
-
-Lu sekarang sudah punya file `dasbhoard.html` atau belum?
-
-Kalau sudah, kirim isinya. Kalau belum, kita bikin dari nol bareng-bareng.
-
-Gue pengin lu bukan cuma punya website yang jalan, tapi juga ngerti kenapa setiap baris kodenya bekerja. WKWKWK 😭🐐
+Salam kambing. 🐐
