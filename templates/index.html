@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Binnenstad School Web</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     </head>
     <body>
-        <h1>SISTEM ADMINISTRASI BINNENSTAD SCHOOL</h1>
-        <h2>LOGIN BINNENSTAD SCHOOL</h2>
-        <form action="/proses_login" method="POST">
-            <label>Username:</label><br>
-            <input type="text" name="input_user" required><br><br>
-            <label>Password:</label><br>
-            <input type="password" name="input_pass" required><br><br>
-            <button type="submit">Login</button>
-        </label>
-        <p>Belum punya akun? <a href="/register">Daftar di sini</a></p>
-        </form>
+        <h1>BINNENSTAD SCHOOL</h1>
+        <p>
+            Selamat datang di sistem administrasi
+            Binnenstad School.
+        </p>
+        <button>Masuk ke Sistem</button>
     </body>
 </html>

@@ -154,3 +154,65 @@ Mulailah dengan menyapa user secara santai, konfirmasi checkpoint, lalu minta fi
 Ingat: ajari pemilik kandang cara membangun kandangnya, jangan cuma kasih kandang jadi.
 
 Salam kambing. 🐐
+
+
+
+cara membuat tree folder adalah "tree /F" di terminal
+
+properti css
+properti            ||  kegunaan        ||  contoh
+color               ||  warna teks      ||  white
+background-color    ||  warna latar     ||  black
+font-size           ||  ukuran font     ||  20px
+font-family         ||  jenis huruf     ||  Arial
+padding             ||  jarak dalam     ||  20px
+margin              ||  jarak luar      ||  20px
+border              ||  garis tepi      ||  1px solid black
+border-radius       ||  sudut membulat  ||  10px
+width               ||  lebar           ||  300px
+height              ||  tinggi          ||  200px
+
+contohnya:
+.card {
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid gray;
+    border-radius: 12px;
+}
+artinya adalah kita membuat kotak yang memiliki ruang dalam 20px, jarak luar 15px
+garis tepi, dan sudut membulat.
+
+apa itu class dan ID?
+</> HTML
+<h1 class="judul">Binnenstad School</h1>
+<p id="deskripsi">Sistem Administrasi Sekolah</p>
+</> CSS
+.judul {
+    color: blue;
+}
+
+#deskripsi {
+    color: gray;
+}
+
+bedanya:
+- .judul memakai class, artinya dapat dipakai berkali-kembali
+- #deskripsi merupakan ID, biasanya untuk satu elemen unik
+- titik(.) untuk class dan pagar(#) untuk ID.
+
+FLEXBOX
+ini adalah salah satu materi CSS paling berguna untuk membuat dashboard.
+misalnya kita ingin membuat sidebar di kiri dan konten utama di kanan.
+dengan CSS:
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 250px;
+}
+
+.content {
+    flex: 1;
+}

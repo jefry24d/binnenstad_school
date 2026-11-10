@@ -1,27 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
     <head>
         <meta charset="UTF-8">
-        <title>Dashboard - Binnenstad School</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     </head>
-    <body>
-        <h1>🐐 BINNENSTAD SCHOOL 🎓</h1>
-        <h2>Selamat Datang, {{ username }}!</h2>
-        <p>Jabatan: {{ role }}</p>
-        <hr>
-        <h3>Main Menu</h3>
-        <ul>
-            <li>Arsip Surat</li>
-            <li>Surat Menyurat</li>
-            <li>Inventaris</li>
-            <li>
-                <a href="{{ url_for('profil_kambing') }}">
-                    Profil Saya
-                </a>
-            </li>
-            <li>Activity Log</li>
-        </ul>
-        <hr>
-        <a href="/logout">Logout</a>
+    <body class="dashboard-body">
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <h2>BINNENSTAD</h2>
+                <p>School Administration</p>
+                <nav>
+                    <a class="active" href="/dashboard">
+                        Dashboard
+                    </a>
+                    <a href="#arsip">
+                        Arsip Surat
+                    </a>
+                    <a href="#surat">
+                        Surat-Menyurat
+                    </a>
+                    <a href="{{ url_for('inventaris') }}">
+                        Inventaris
+                    </a>
+                    <a href="#profil">
+                        Profil
+                    </a>
+                </nav>
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            </aside>
+
+            <main class="main-content">
+                <header class="topbar">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        ☰
+                    </button>
+                    <div>
+                        <h1>Dashboard Overview</h1>
+                        <p>Sistem Administrasi Binnenstad School</p>
+                    </div>
+
+                    <div class="user-info">
+                        {{ username.upper() }}
+                        <small>{{ role }}</small>
+                    </div>
+                </header>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total User</h3>
+                        <h2>{{ total_user }}</h2>
+                        <p>Member Terdaftar</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Inventaris</h3>
+                        <h2>{{ total_inventaris }}</h2>
+                        <p>Jenis Barang</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Surat Masuk</h3>
+                        <h2>{{ total_surat_masuk }}</h2>
+                        <p>Arsip Surat Masuk</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Surat Keluar</h3>
+                        <h2>{{ total_surat_keluar }}</h2>
+                        <p>Arsip Surat Keluar</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Aktivitas</h3>
+                        <h2>{{ total_log }}</h2>
+                        <p>Riwayat Aktivitas</p>
+                    </div>
+                </section>
+                
+                <section class="welcome-card">
+                    <h2>Halo, {{ username.upper() }}! 🙈</h2>
+                    <p>
+                        Selamat datang kembali di Binnenstad School Administration
+                    </p>
+                    <p>
+                        Status: {{ role }}
+                    </p>
+                </section>
+            </main>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
     </body>
 </html>

@@ -1,103 +1,84 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-from edu import enkripsi_hatimu, baca_json, simpan_json, FILE_INVENTARIS, FILE_BOLO, catat_log
+import edu
 
 app = Flask(__name__)
-app.secret_key = "kambing_marinasi_sangat_rahasia_bolo"
 
-@app.route("/dashboard_kambing")
-def dashboard_kambing():
+app.secret_key = "adelayuana"
+
+@app.route("/", methods=["GET", "POST"])
+def login_page():
+    pesan = ""
+    if request.method == "POST":
+        username = request.form.get("username", "").strip().lower()
+        password = request.form.get("password", "")
+        database = edu.baca_json(edu. FILE_BOLO)
+        pass_aman = edu.enkripsi_hatimu(password)
+        if username in database:
+            if database[username]["password"] == pass_aman:
+                if database[username].get("status", "active") == "pending":
+                    pesan = "Akun Anda belum diaktifkan. Silakan hubungi admin."
+                else:
+                    session["username"] = username
+                    edu.catat_log(username, "Login")
+                    return redirect(url_for("dashboard"))
+            else:
+                pesan = "Password salah!"
+        else:
+            pesan = "Username tidak ditemukan!"
+    return render_template("login.html", pesan=pesan)
+
+@app.route("/dashboard")
+def dashboard():
     if "username" not in session:
-        return redirect(url_for("homepage_login"))
-
+        return redirect(url_for("login_page"))
     username = session["username"]
-    db_kambing = baca_json(FILE_BOLO)
-    role_now = db_kambing[username].get("role", "staff")
+    database = edu.baca_json(edu.FILE_BOLO)
+    inventaris = edu.baca_json(edu.FILE_INVENTARIS)
+    surat_masuk = edu.baca_json(edu.FILE_SURAT_MASUK)
+    surat_keluar = edu.baca_json(edu.FILE_SURAT_KELUAR)
+    log_aktivitas = edu.baca_json(edu.FILE_LOG_GLOBAL)
 
-    return render_template("dashboard.html", username=username, role=role_now)
-
-@app.route("/profil_kambing")
-def profil_kambing():
-    if "username" not in session:
-        return redirect(url_for("homepage_login"))
-
-    username = session["username"]
-    db_kambing = baca_json(FILE_BOLO)
-    user_data = db_kambing[username]
-
-    return render_template(
-        "profil.html",
-        username=username,
-        role=user_data.get("role", "staff"),
-        email=user_data.get("email", "-"),
-        wa=user_data.get("wa", "-"),
-        ig=user_data.get("ig", "-"),
-        bio=user_data.get("bio", "-")
+    user_info = database.get(username, {})
+    total_stok = sum(
+        item.get("stok", 0)
+        for item in inventaris.values()
     )
 
-@app.route("/logout")
+    return render_template(
+        "dashboard.html",
+        username=username,
+        role=user_info.get("role", "staff"),
+        total_user=len(database),
+        total_inventaris=len(inventaris),
+        total_stok=total_stok,
+        total_surat_masuk=len(surat_masuk),
+        total_surat_keluar=len(surat_keluar),
+        total_log=len(log_aktivitas) if isinstance(log_aktivitas, list) else 0
+    )
+
+@app.route("/inventaris")
+def inventaris():
+    if "username" not in session:
+        return redirect(url_for("login_page"))
+    username = session["username"]
+    database = edu.baca_json(edu.FILE_INVENTARIS)
+    data_user = edu.baca_json(edu.FILE_BOLO)
+    user_info = data_user.get(username, {})
+
+    return render_template(
+        "inventaris.html",
+        username=username,
+        role=user_info.get("role", "staf"),
+        daftar_barang=database
+    )
+
+@app.route("/logout", methods=["POST"])
 def logout():
-    session.pop("username", None)
-    return redirect(url_for("homepage_login"))
-
-@app.route("/")
-def homepage_login():
-    return render_template("index.html")
-
-@app.route("/proses_login", methods=["POST"])
-def proses_login():
-    user_type = request.form.get("input_user").strip().lower()
-    pass_type = request.form.get("input_pass")
-    db_kambing = baca_json(FILE_BOLO)
-    pass_aman = enkripsi_hatimu(pass_type)
-
-    if user_type in db_kambing and db_kambing[user_type]["password"] == pass_aman:
-        if db_kambing[user_type].get("status", "active") == "pending":
-            return "<h1>❌ Login Gagal Bolo! Akun kamu sedang menunggu persetujuan!🤡</h1>"
-        catat_log(user_type, "Telah masuk ke sistem(login)")
-        session["username"] = user_type
-        return redirect(url_for("dashboard_kambing"))
-    else:
-        catat_log(user_type, "Gagal login")
-        return "<h1>❌ Login Gagal Bolo! Username atau Password yang kamu masukkan salah!🤡</h1>"
-
-@app.route("/register")
-def halaman_register():
-    return render_template("register.html")
-
-@app.route("/proses_register", methods=["POST"])
-def proses_register():
-    user_new = request.form.get("reg_user").strip().lower()
-    pass_new = request.form.get("reg_pass")
-    wa_new = request.form.get("reg_wa")
-    bio_new = request.form.get("reg_bio")
-    email_new = request.form.get("reg_email")
-    ig_new = request.form.get("reg_ig")
-    pilihan_role = request.form.get("reg_role")
-
-    database = baca_json(FILE_BOLO)
-    if user_new in database:
-        return "<h1>❌ Pendaftaran Gagal Bolo! Username sudah dipake kocag!🤡</h1>"
-    pass_aman = enkripsi_hatimu(pass_new)
-    if pilihan_role == "2":
-        role_req = "teacher"
-    elif pilihan_role == "3":
-        role_req = "Schooldirecteur"
-    else:
-        role_req = "staff"
-
-    database[user_new] = {
-        "password": pass_aman,
-        "wa": wa_new,
-        "bio": bio_new,
-        "email": email_new,
-        "ig": ig_new,
-        "role": "pending",
-        "request_role": role_req,
-        "status": "pending"
-    }
-    simpan_json(FILE_BOLO, database)
-    catat_log(user_new, "Telah mendaftar ke sistem")
-    return "<h1>✅ Pendaftaran Sukses! Silakan tunggu persetujuan admin!🤡 kembali ke halaman <a href='/'>Login</a></h1>"
+    username = session.get("username")
+    if username:
+        edu.catat_log(username, "Logout")
+    session.clear()
+    return redirect(url_for("login_page"))
 
 if __name__ == "__main__":
     app.run(debug=True)

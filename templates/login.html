@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="login-container">
+            <h1>BINNENSTAD SCHOOL</h1>
+            <p>Please log in to access the system bolo!</p>
+            {% if pesan %}
+                <p class="pesan">{{ pesan }}</p>
+            {% endif %}
+            <form method="POST">
+                <label>username</label>
+                <input type="text" name="username" placeholder="Masukkan username" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan password" required>
+                <button type="submit">LOGIN</button>
+            </form>
+    </body>
+</html>
