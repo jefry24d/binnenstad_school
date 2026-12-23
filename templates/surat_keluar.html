@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Surat Keluar | Binnenstad School</title>
+    </head>
+    <body>
+        <h2>SURAT KELUAR BINNENSTAD SCHOOL</h2>
+        <a href="/dashboard">Kembali ke Dashboard</a>
+        <br><br>
+        {% if pesan %}
+            <p style="color: green;"><b>{{ pesan }}</b></p>
+        {% endif %}
+
+        <h3>BUAT SURAT KELUAR BARU</h3>
+        <form method="POST">
+            <input type="hidden" name="aksi" value="buat_surat">
+            Nomor Surat: <input type="text" name="no_surat" placeholder="contoh: 001/BK-SK/XII/2026" required><br><br>
+            Jenis Surat:
+            <select name="jenis_surat">
+                <option value="Surat Tugas Siswa">Surat Tugas Siswa</option>
+                <option value="Surat Tugas Guru/Staff">Surat Tugas Guru/Staff</option>
+                <option value="Surat Rekomendasi">Surat Rekomendasi</option>
+            </select><br><br>
+            Nama Penerima (Siswa/Guru): <input type="text" name="nama" required><br><br>
+            Kelas / Jabatan: <input type="text" name="sub_data" required><br><br>
+            Keperluan / kegiatan: <input type="text" name="keperluan" required><br><br>
+            Hari, Tanggal: <input type="text" name="date" placeholder="Senin, 21 Desember 2026" required><br><br>
+            Waktu: <input type="text" name="time" placeholder="08.00 WIB - Sekesau" required><br><br>
+            Tempat: <input type="text" name="place" placeholder="Grahadi, Balai Kota Surabaya" required><br><br>
+            <button type="submit">SUBMIT</button>
+        </form>
+        <hr>
+        <h3>ARSIP SURAT KELUAR</h3>
+        {% if db_surat %}
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <th>No. Surat</th>
+                    <th>Jenis</th>
+                    <th>Penerima (Kelas/Jabatan)</th>
+                    <th>Keperluan & Jadwal</th>
+                    <th>Pembuat</th>
+                    <th>Status & TTD</th>
+                    <th>Aksi</th>
+                </tr>
+                {% for no_surat, info in db_surat.items() %}
+                <tr>
+                    <td><b>{{ no_surat }}</b></td>
+                    <td>{{ info.jenis_surat }}</td>
+                    <td>{{ info.get('nama', info.get('nama_siswa', '-')) }} ({{ info.get('sub_data', info.get('kelas', '-')) }})</td>
+                    <td>{{ info.keperluan }}<br><small>{{ info.date }} | {{info.time }} @ {{ info.place }}</small></td>
+                    <td>{{ info.pembuat }}</td>
+                    <td>
+                        {% if info.get('status_surat') == 'APPROVED' %}
+                            <b style="color: green;">[ACC]</b><br>
+                            <small>{{ info.get('ttd_kambing', '-') }}</small>
+                        {% else %}
+                            <b style="color: red;">[PENDING]</b>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if role in ['godmode', 'Schooldirecteur'] and info.get('status_surat') != 'APPROVED' %}
+                            <form method="POST" style="display: inline;">
+                                <input type="hidden" name="aksi" value="acc_surat">
+                                <input type="hidden" name="no_surat" value="{{ no_surat }}">
+                                <button type="submit">ACCEPT</button>
+                            </form>
+                        {% endif %}
+
+                        {% if role in ['godmode', 'Schooldirecteur', 'staff'] %}
+                            <form method="POST" style="display: inline;" onsubmit="return confirm('Yakin mau hapus surat ini bol? 🐼');">
+                                <input type="hidden" name="aksi" value="hapus_surat">
+                                <input type="hidden" name="no_surat" value="{{ no_surat }}">
+                                <button type="submit" style="color: red;">HAPUS</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Belum ada surat keluar yang diarsipkan bol!</p>
+        {% endif %}
+    </body>
+</html>

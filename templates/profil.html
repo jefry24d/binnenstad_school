@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Profil | Binnenstad School</title>
+    </head>
+    <body>
+        <h2>PROFIL KAMBING: {{ username.upper() }}</h2>
+        <a href="/dashboard">Kembali ke Dashboard</a>
+        <br><br>
+        {% if pesan %}
+            <p style="color: green;"><br>{{ pesan }}</b></p>
+        {% endif %}
+
+        <p><b>Role:</b> {{ user_data.role }}</p>
+        <p><b>Biodata Sekarang:</b> {{ user_data.get('bio', '-') }}</p>
+
+        <form method="POST">
+            <input type="hidden" name="aksi" value="edit_bio">
+            ganti bio: <input type="text" name="bio" required>
+            <button type="submit">Simpan Perubahan</button>
+        </form>
+
+        {% if user_data.role == "godmode" or user_data.role == "admin" %}
+            <hr>
+            <h3>PANEL GODMODE: ACC MEMBER BARU</h3>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+                {% for nama, info in semua_user.items() %}
+                <tr>
+                    <td><b>{{ nama.upper() }}</b></td>
+                    <td>{{ info.role }}</td>
+                    <td>{{ info.get('status', 'active') }}</td>
+                    <td>
+                        {% if info.get('status') == 'pending' %}
+                            <form method="POST" style="display: inline;">
+                                <input type="hidden" name="aksi" value="acc_user">
+                                <input type="hidden" name="target_user" value="{{ nama }}">
+                                <button type="submit">terima member!</button>
+                            </form>
+                        {% else %}
+                            Sudah Aktif
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    </body>
+</html>

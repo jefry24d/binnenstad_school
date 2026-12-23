@@ -268,5 +268,80 @@
         "waktu": "2026-11-10 14:54:43",
         "user": "JULIABERN",
         "aktivitas": "Login"
+    },
+    {
+        "waktu": "2026-11-17 14:23:14",
+        "user": "KAMBING001",
+        "aktivitas": "Login"
+    },
+    {
+        "waktu": "2026-11-19 08:09:01",
+        "user": "JULIABERN",
+        "aktivitas": "Login"
+    },
+    {
+        "waktu": "2026-11-19 08:09:16",
+        "user": "JULIABERN",
+        "aktivitas": "mengambil stok BUKU TULIS 32 LEMBAR sebanyak 2 (web)"
+    },
+    {
+        "waktu": "2026-11-19 08:09:51",
+        "user": "JULIABERN",
+        "aktivitas": "Logout"
+    },
+    {
+        "waktu": "2026-11-19 08:10:20",
+        "user": "KAMBING001",
+        "aktivitas": "Telah masuk ke sistem(login)"
+    },
+    {
+        "waktu": "2026-11-19 08:10:55",
+        "user": "KAMBING001",
+        "aktivitas": "mengembalikan LCD-PROYEKTOR."
+    },
+    {
+        "waktu": "2026-12-09 08:14:39",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:26:28",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:27:04",
+        "user": "JULIABERN",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:27:43",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:50:21",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:54:08",
+        "user": "JULIABERN",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:57:09",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-17 12:58:28",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
+    },
+    {
+        "waktu": "2026-12-18 10:47:21",
+        "user": "KAMBING001",
+        "aktivitas": "Login Berhasil \ud83e\udd73"
     }
 ]

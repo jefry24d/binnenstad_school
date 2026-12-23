@@ -15,7 +15,8 @@
                 "jumlah": 1,
                 "waktu_pinjem": "2026-10-28 14:01:54",
                 "waktu_balik": "-",
-                "status": "DIPINJEM"
+                "status": "DIKEMBALIKAN",
+                "waktu_kembali": "2026-11-19 08:10:54"
             }
         ]
     },
@@ -29,7 +30,8 @@
         "barang_diambil": {
             "SPIDOL PAPAN": 1,
             "KERTAS HVS A4 80 GSM (SATUAN RIM)": 0,
-            "KERTAS HVS F4 80 GSM(SATUAN RIM)": 2
+            "KERTAS HVS F4 80 GSM(SATUAN RIM)": 2,
+            "BUKU TULIS 32 LEMBAR": 2
         },
         "log_pinjem": [
             {

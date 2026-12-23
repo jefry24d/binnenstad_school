@@ -1,98 +1,22 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard | Binnenstad School</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <title>Dashboard || Binnenstad School</title>
     </head>
-    <body class="dashboard-body">
-        <div class="dashboard-layout">
-            <aside class="sidebar">
-                <h2>BINNENSTAD</h2>
-                <p>School Administration</p>
-                <nav>
-                    <a class="active" href="/dashboard">
-                        Dashboard
-                    </a>
-                    <a href="#arsip">
-                        Arsip Surat
-                    </a>
-                    <a href="#surat">
-                        Surat-Menyurat
-                    </a>
-                    <a href="{{ url_for('inventaris') }}">
-                        Inventaris
-                    </a>
-                    <a href="#profil">
-                        Profil
-                    </a>
-                </nav>
-                <form action="{{ url_for('logout') }}" method="POST">
-                    <button type="submit" class="logout-button">
-                        Logout
-                    </button>
-                </form>
-            </aside>
-
-            <main class="main-content">
-                <header class="topbar">
-                    <button id="sidebar-toggle" class="sidebar-toggle">
-                        ☰
-                    </button>
-                    <div>
-                        <h1>Dashboard Overview</h1>
-                        <p>Sistem Administrasi Binnenstad School</p>
-                    </div>
-
-                    <div class="user-info">
-                        {{ username.upper() }}
-                        <small>{{ role }}</small>
-                    </div>
-                </header>
-
-                <section class="stats-grid">
-                    <div class="stat-card">
-                        <h3>Total User</h3>
-                        <h2>{{ total_user }}</h2>
-                        <p>Member Terdaftar</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Inventaris</h3>
-                        <h2>{{ total_inventaris }}</h2>
-                        <p>Jenis Barang</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Surat Masuk</h3>
-                        <h2>{{ total_surat_masuk }}</h2>
-                        <p>Arsip Surat Masuk</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Surat Keluar</h3>
-                        <h2>{{ total_surat_keluar }}</h2>
-                        <p>Arsip Surat Keluar</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Aktivitas</h3>
-                        <h2>{{ total_log }}</h2>
-                        <p>Riwayat Aktivitas</p>
-                    </div>
-                </section>
-                
-                <section class="welcome-card">
-                    <h2>Halo, {{ username.upper() }}! 🙈</h2>
-                    <p>
-                        Selamat datang kembali di Binnenstad School Administration
-                    </p>
-                    <p>
-                        Status: {{ role }}
-                    </p>
-                </section>
-            </main>
-        </div>
-        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <body>
+        <h2>SISTEM ADMINISTRASI BINNENSTAD SCHOOL</h2>
+        <p>Hallo Mbing <b>{{ username.upper() }}</b> (Role: <b>{{ role }}</b>)Selamat Datang di Kantor Administrasi Sekolah kami</p>
+        <hr>
+        <h3>Menu Utama:</h3>
+        <ul>
+            <li><a href="/arsip">1. Arsip Surat</a></li>
+            <li><a href="/log">2. Data Aktivitas Pengguna</a></li>
+            <li><a href="/surat">3. Surat-Menyurat</a></li>
+            <li><a href="/inventaris">4. Inventaris Kambing</a></li>
+            <li><a href="/profil">5. Profil</a></li>
+            <li><a href="/logout" style="color: red;">6. Keluar</a></li>
+        </ul>
     </body>
 </html>

@@ -1,84 +1,152 @@
-from flask import Flask, render_template, request, redirect, url_for, session
-import edu
+import os, json, hashlib
+from datetime import datetime
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 
 app = Flask(__name__)
+app.secret_key = 'hasyaadelayuana'  # Change this to a random secret key
 
-app.secret_key = "adelayuana"
+FOLDER_DATABASE = "data_kambing"
+FILE_BOLO = os.path.join(FOLDER_DATABASE, "users.json")
+FILE_LOG_GLOBAL = os.path.join(FOLDER_DATABASE, "log_kambing.json")
+FILE_SURAT_MASUK = os.path.join(FOLDER_DATABASE, "surat_masuk.json")
+FILE_SURAT_KELUAR = os.path.join(FOLDER_DATABASE, "surat_keluar.json")
+
+def enkripsi_hatimu(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def baca_json(alamat_kambing):
+    if not os.path.exists(FOLDER_DATABASE): os.makedirs(FOLDER_DATABASE)
+    if not os.path.exists(alamat_kambing):
+        with open(alamat_kambing, "w") as f: json.dump({}, f)
+        return {}
+    with open(alamat_kambing, "r") as f: return json.load(f)
+
+def simpan_json(alamat_kambing, data):
+    with open(alamat_kambing, "w") as f: json.dump(data, f, indent=4)
+
+def catat_log(username, aktivitas):
+    db_log = baca_json(FILE_LOG_GLOBAL)
+    if isinstance(db_log, dict) and len(db_log) == 0: db_log = []
+    db_log.append({
+        "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "user": username.upper(),
+        "aktivitas": aktivitas
+    })
+    simpan_json(FILE_LOG_GLOBAL, db_log)
 
 @app.route("/", methods=["GET", "POST"])
-def login_page():
-    pesan = ""
+def login():
+    pesan = None
     if request.method == "POST":
-        username = request.form.get("username", "").strip().lower()
-        password = request.form.get("password", "")
-        database = edu.baca_json(edu. FILE_BOLO)
-        pass_aman = edu.enkripsi_hatimu(password)
-        if username in database:
-            if database[username]["password"] == pass_aman:
-                if database[username].get("status", "active") == "pending":
-                    pesan = "Akun Anda belum diaktifkan. Silakan hubungi admin."
-                else:
-                    session["username"] = username
-                    edu.catat_log(username, "Login")
-                    return redirect(url_for("dashboard"))
+        username = request.form["username"].strip().lower()
+        password = request.form["password"]
+        db_wedhus = baca_json(FILE_BOLO)
+        pass_aman = enkripsi_hatimu(password)
+        if username in db_wedhus and db_wedhus[username]["password"] == pass_aman:
+            if db_wedhus[username].get("status", "active") == "pending":
+                pesan = "AKUN LU BELUM ACC WOK! TELPON ADMIN BIAR DIURUS! 😭"
             else:
-                pesan = "Password salah!"
+                session["username"] = username
+                catat_log(username, "Login Berhasil 🥳")
+                return redirect(url_for("dashboard"))
         else:
-            pesan = "Username tidak ditemukan!"
+            pesan = "Login Gagal! Username atau Password salah wok! 😭"
+
     return render_template("login.html", pesan=pesan)
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    pesan = None
+    if request.method == "POST":
+        username = request.form["username"].strip().lower()
+        password = request.form["password"]
+        db_wedhus = baca_json(FILE_BOLO)
+
+        if username in db_wedhus:
+            pesan = "Username udah dipake kambing lain wok! buat yang lain 😭"
+        else:
+            db_wedhus[username] = {
+                "password": enkripsi_hatimu(password),
+                "wa": request.form["wa"].strip(),
+                "bio": request.form["bio"].strip(),
+                "email": request.form["email"].strip(),
+                "ig": request.form["ig"].strip(),
+                "role": "pending",
+                "request_role": request.form["request_role"],
+                "status": "pending",
+            }
+            simpan_json(FILE_BOLO, db_wedhus)
+            catat_log(username, "mendaftar akun baru (Status: Pending)")
+            pesan = "pendaftaran berhasil! tapi masih nunggu ACC admin kandang mbing! 😎"
+
+    return render_template("register.html", pesan=pesan)
 
 @app.route("/dashboard")
 def dashboard():
     if "username" not in session:
-        return redirect(url_for("login_page"))
+        return redirect(url_for("login"))
     username = session["username"]
-    database = edu.baca_json(edu.FILE_BOLO)
-    inventaris = edu.baca_json(edu.FILE_INVENTARIS)
-    surat_masuk = edu.baca_json(edu.FILE_SURAT_MASUK)
-    surat_keluar = edu.baca_json(edu.FILE_SURAT_KELUAR)
-    log_aktivitas = edu.baca_json(edu.FILE_LOG_GLOBAL)
+    database = baca_json(FILE_BOLO)
+    role_now = database[username].get("role", "staff")
 
-    user_info = database.get(username, {})
-    total_stok = sum(
-        item.get("stok", 0)
-        for item in inventaris.values()
-    )
+    return render_template("dashboard.html", username=username, role=role_now)
 
-    return render_template(
-        "dashboard.html",
-        username=username,
-        role=user_info.get("role", "staff"),
-        total_user=len(database),
-        total_inventaris=len(inventaris),
-        total_stok=total_stok,
-        total_surat_masuk=len(surat_masuk),
-        total_surat_keluar=len(surat_keluar),
-        total_log=len(log_aktivitas) if isinstance(log_aktivitas, list) else 0
-    )
-
-@app.route("/inventaris")
-def inventaris():
-    if "username" not in session:
-        return redirect(url_for("login_page"))
-    username = session["username"]
-    database = edu.baca_json(edu.FILE_INVENTARIS)
-    data_user = edu.baca_json(edu.FILE_BOLO)
-    user_info = data_user.get(username, {})
-
-    return render_template(
-        "inventaris.html",
-        username=username,
-        role=user_info.get("role", "staf"),
-        daftar_barang=database
-    )
-
-@app.route("/logout", methods=["POST"])
+@app.route("/logout")
 def logout():
-    username = session.get("username")
-    if username:
-        edu.catat_log(username, "Logout")
-    session.clear()
-    return redirect(url_for("login_page"))
+    session.pop("username", None)
+    return redirect(url_for("login"))
+
+@app.route("/log")
+def lihat_log():
+    if "username" not in session:
+        return redirect(url_for("login"))
+
+    db_log = baca_json(FILE_LOG_GLOBAL)
+    if isinstance(db_log, dict) and len(db_log) == 0:
+        db_log = []
+    return render_template("log.html", data_log=db_log)
+
+@app.route("/profil", methods=["GET", "POST"])
+def profil():
+    if "username" not in session:
+        return redirect(url_for("login"))
+
+    username = session["username"]
+    db_wedhus = baca_json(FILE_BOLO)
+    pesan = None
+    if request.method == "POST":
+        aksi = request.form.get("aksi")
+        if aksi == "edit_bio":
+            db_wedhus[username]["bio"] = request.form.get("bio", "").strip()
+            simpan_json(FILE_BOLO, db_wedhus)
+            catat_log(username, "mengubah biodata profil")
+            pesan = "Biodata berhasil diupdate mbing!"
+
+        elif aksi == "acc_user":
+            target = request.form.get("target_user")
+            if target in db_wedhus:
+                role_final = db_wedhus[target].get("request_role", "staff")
+                db_wedhus[target]["role"] = role_final
+                db_wedhus[target]["status"] = "active"
+                simpan_json(FILE_BOLO, db_wedhus)
+                catat_log(username, f"ACC member baru: {target.upper()}")
+                pesan = f"akun {target.upper()} resmi di-ACC! ✅"
+
+    return render_template(
+        "profil.html",
+        username=username,
+        user_data=db_wedhus[username],
+        semua_user=db_wedhus,
+        pesan=pesan
+    )
+
+@app.route("/surat-keluar", methods=["GET", "POST"])
+def kelola_surat_keluar():
+    if "username" not in session:
+        return redirect(url_for("login"))
+    username = session["username"]
+    db_wedhus = baca_json(FILE_BOLO)
+    role_now =
 
 if __name__ == "__main__":
     app.run(debug=True)

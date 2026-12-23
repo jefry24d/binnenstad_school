@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Daftar Member Kambing | Binnenstad School</title>
+    </head>
+    <body>
+        <h2>DAFTAR MEMBER KAMBING</h2>
+        <a href="/">Kembali ke Login</a>
+        <br><br>
+        {% if pesan %}
+            <p style="color: blue;"><b>{{ pesan }}</b></p>
+        {% endif %}
+        <form method="POST">
+            username baru: <input type="text" name="username" required><br><br>
+            password baru: <input type="password" name="password" required><br><br>
+            nomor wa: <input type="text" name="wa" required><br><br>
+            bio: <input type="text" name="bio" required><br><br>
+            email: <input type="email" name="email" required><br><br>
+            instagram: <input type="text" name="ig" required><br><br>
+
+            Pengajuan Jabatan:
+            <select name="request_role">
+                <option value="staff">1. Staff</option>
+                <option value="teacher">2. Teacher</option>
+                <option value="Schooldirecteur">3. Schooldirecteur</option>
+            </select><br><br>
+            <button type="submit">Daftar Sekarang</button>
+        </form>
+    </body>
+</html>

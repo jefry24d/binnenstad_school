@@ -264,6 +264,40 @@ button:hover {
     background: #f1f5f9;
 }
 
+.form-inventaris {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.form-inventaris input[type="text"] {
+    flex: 2;
+    margin-top: 0;
+    border: 1px solid #cbd5e1;
+}
+
+.form-inventaris input[type="number"] {
+    flex: 1;
+    margin-top: 0;
+    border: 1px solid #cbd5e1;
+}
+
+.form-inventaris button {
+    width: auto;
+    margin-top: 0;
+    padding: 12px 24px;
+    white-space: nowrap;
+}
+
+.form-inventaris select {
+    flex: 2;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: white;
+}
+
 @media (max-width: 550px) {
     .dashboard-layout {
         flex-direction: row;

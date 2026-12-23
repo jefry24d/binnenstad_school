@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Log Aktivitas Kambing</title>
+    </head>
+    <body>
+        <h2>Riwayat Aktivitas Kandang Wedhus</h2>
+        <a href="/dashboard">Kembali ke Dashboard</a>
+        <br><br>
+
+        {% if data_log %}
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <th>Waktu</th>
+                    <th>User</th>
+                    <th>Aktivitas</th>
+                </tr>
+                {% for item in data_log | reverse %}
+                <tr>
+                    <td>{{ item.waktu }}</td>
+                    <td>{{ item.user }}</td>
+                    <td>{{ item.aktivitas }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Belum ada aktivitas tercatat mbing!</p>
+        {% endif %}
+    </body>
+</html>
