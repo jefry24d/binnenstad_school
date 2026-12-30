@@ -74,5 +74,17 @@
         "waktu": "13.00 pm tot einde",
         "tempat": "Academiegebouw, University of Groningen",
         "pembuat": "lucas"
+    },
+    "008/STS/BNS/2026": {
+        "jenis_surat": "Surat Tugas Siswa",
+        "nama": "Olivia Johansen",
+        "sub_data": "XI-F",
+        "keperluan": "ISUMUN (International School Utrecht MUN)",
+        "hari_tanggal": "6 tot 7 Februari 2027",
+        "waktu": "vanaf 07.00 uur tot het einde",
+        "tempat": "Utrecht International School",
+        "pembuat": "KAMBING001",
+        "status_surat": "APPROVED",
+        "ttd_kambing": "signed by WILLEM99"
     }
 }

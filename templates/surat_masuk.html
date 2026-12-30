@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Surat Masuk & Disposisi | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
+    </head>
+    <body>
+        <h2>SURAT MASUK BINNENSTAD SCHOOL</h2>
+        <a href="/dashboard">Kembali ke Dashboard</a> | <a href="/surat-keluar">Surat Keluar</a>
+        <br><br>
+
+        {% if pesan %}
+            <p style="color: green;"><b>{{ pesan }}</b></p>"
+        {% endif %}
+
+        <h3>Catat Surat Masuk Baru</h3>
+        <form method="POST">
+            <input type="hidden" name="aksi" value="buat_masuk">
+            Kategori Surat:
+            <select name="kategori">
+                <option value="SR">1. SR (Sarana Prasarana)</option>
+                <option value="DP">2. DP (Disposisi Pimpinan)</option>
+                <option value="S">3. S (Siswa)</option>
+                <option value="P">4. P (Pegawai)</option>
+            </select><br><br>
+
+            Sifat Surat:
+            <select name="sifat">
+                <option value="sangat segera">a. Sangat Segera</option>
+                <option value="segera">b, Segera</option>
+                <option value="rahasia">c. Rahasia</option>
+            </select><br><br>
+
+            Surat dari (Instansi): <input type="text" name="surat_dari" required><br><br>
+            Nomor Surat Asli: <input type="text" name="no_surat" required><br><br>
+            Tanggal Surat: <input type="text" name="tgl_surat" placeholder="23 Desember 2026" required><br><br>
+            Diterima tanggal: <input type="text" name="diterima_tgl" placeholder="23 Desember 2026" required><br><br>
+            Perihal: <input type="text" name="perihal" required><br><br>
+            Catatan / Upload Link: <input type="text" name="upload" placeholder="-"><br><br>
+            <button type="submit">Simpan Surat Masuk</button>
+        </form>
+
+        <hr>
+
+        <a href="/inbound-letter">Arsip Surat Masuk</a>
+    </body>
+</html>

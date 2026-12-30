@@ -2,6 +2,7 @@
 <html>
     <head>
         <title>Daftar Member Kambing | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
     </head>
     <body>
         <h2>DAFTAR MEMBER KAMBING</h2>
@@ -14,7 +15,7 @@
             username baru: <input type="text" name="username" required><br><br>
             password baru: <input type="password" name="password" required><br><br>
             nomor wa: <input type="text" name="wa" required><br><br>
-            bio: <input type="text" name="bio" required><br><br>
+            bio: <textarea name="bio" style="width: 400px; height: 40px;" required></textarea><br><br>
             email: <input type="email" name="email" required><br><br>
             instagram: <input type="text" name="ig" required><br><br>
 

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Arsip Surat Masuk | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
+    </head>
+    <body>
+        <h2>ARSIP SURAT MASUK BINNENSTAD SCHOOL</h2>
+        <a href="/dashboard">Kembali ke Dashboard</a> | <a href="/surat-masuk">Surat Masuk</a>
+        <br><br>
+
+        {% if db_masuk %}
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <th>No. Agenda</th>
+                    <th>Surat Dari & No. Asli</th>
+                    <th>Tgl Surat/Diterima</th>
+                    <th>Perihal</th>
+                    <th>Penerima</th>
+                    <th>Aksi</th>
+                </tr>
+                {% for no_agenda, info in db_masuk.items() %}
+                <tr>
+                    <td><b>{{ no_agenda }}</b></td>
+                    <td>{{ info.surat_dari }}<br><small>No: {{ info.no_surat }}</small></td>
+                    <td>Surat: {{ info.tgl_surat }}<br>Masuk: {{ info.diterima_tgl }}</td>
+                    <td>{{ info.perihal }}<br><small>File: {{ info.get('upload', '-') }}</small></td>
+                    <td>{{ info.penerima.upper() }}</td>
+                    <td>
+                        {% if role in ['godmode', 'Schooldirecteur', 'staff'] %}
+                            <form method="POST" style="display: inline;" onsubmit="return confirm('Yakin mau hapus nih nyet?!');">
+                                <input type="hidden" name="aksi" value="hapus_masuk">
+                                <input type="hidden" name="no_agenda" value="{{ no_agenda }}">
+                                <button type="submit" style="color: red;">HAPUS</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Belum ada surat masuk nyed!</p>
+        {% endif %}
+    </body>
+</html>

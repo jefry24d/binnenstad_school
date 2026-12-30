@@ -2,6 +2,7 @@
 <html>
     <head>
         <title>Surat Keluar | Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
     </head>
     <body>
         <h2>SURAT KELUAR BINNENSTAD SCHOOL</h2>
@@ -14,19 +15,19 @@
         <h3>BUAT SURAT KELUAR BARU</h3>
         <form method="POST">
             <input type="hidden" name="aksi" value="buat_surat">
-            Nomor Surat: <input type="text" name="no_surat" placeholder="contoh: 001/BK-SK/XII/2026" required><br><br>
-            Jenis Surat:
-            <select name="jenis_surat">
-                <option value="Surat Tugas Siswa">Surat Tugas Siswa</option>
-                <option value="Surat Tugas Guru/Staff">Surat Tugas Guru/Staff</option>
-                <option value="Surat Rekomendasi">Surat Rekomendasi</option>
+            Jenis & Kategori Surat:
+            <select name="kode_surat">
+                <option value="STS">1. Surat Tugas Siswa (STS)</option>
+                <option value="STG">1. Surat Tugas Guru (STG)</option>
+                <option value="SR-S">1. Surat Rekomendasi Siswa (SR-S)</option>
+                <option value="SR-P">1. Surat Rekomendasi Guru (SR-P)</option>
             </select><br><br>
             Nama Penerima (Siswa/Guru): <input type="text" name="nama" required><br><br>
             Kelas / Jabatan: <input type="text" name="sub_data" required><br><br>
             Keperluan / kegiatan: <input type="text" name="keperluan" required><br><br>
-            Hari, Tanggal: <input type="text" name="date" placeholder="Senin, 21 Desember 2026" required><br><br>
-            Waktu: <input type="text" name="time" placeholder="08.00 WIB - Sekesau" required><br><br>
-            Tempat: <input type="text" name="place" placeholder="Grahadi, Balai Kota Surabaya" required><br><br>
+            Hari, Tanggal: <input type="text" name="hari_tanggal" placeholder="Senin, 21 Desember 2026" required><br><br>
+            Waktu: <input type="text" name="waktu" placeholder="08.00 WIB - Selesai" required><br><br>
+            Tempat: <input type="text" name="tempat" placeholder="Grahadi, Balai Kota Surabaya" required><br><br>
             <button type="submit">SUBMIT</button>
         </form>
         <hr>
@@ -47,7 +48,7 @@
                     <td><b>{{ no_surat }}</b></td>
                     <td>{{ info.jenis_surat }}</td>
                     <td>{{ info.get('nama', info.get('nama_siswa', '-')) }} ({{ info.get('sub_data', info.get('kelas', '-')) }})</td>
-                    <td>{{ info.keperluan }}<br><small>{{ info.date }} | {{info.time }} @ {{ info.place }}</small></td>
+                    <td>{{ info.keperluan }}<br><small>{{ info.hari_tanggal }} | {{info.waktu }} @ {{ info.tempat }}</small></td>
                     <td>{{ info.pembuat }}</td>
                     <td>
                         {% if info.get('status_surat') == 'APPROVED' %}

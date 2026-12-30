@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dashboard || Binnenstad School</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
     </head>
     <body>
         <h2>SISTEM ADMINISTRASI BINNENSTAD SCHOOL</h2>
@@ -13,7 +14,7 @@
         <ul>
             <li><a href="/arsip">1. Arsip Surat</a></li>
             <li><a href="/log">2. Data Aktivitas Pengguna</a></li>
-            <li><a href="/surat">3. Surat-Menyurat</a></li>
+            <li><a href="/surat-keluar">3. Surat-Keluar</a> | <a href="/surat-masuk">3. Surat-Masuk</a></li>
             <li><a href="/inventaris">4. Inventaris Kambing</a></li>
             <li><a href="/profil">5. Profil</a></li>
             <li><a href="/logout" style="color: red;">6. Keluar</a></li>

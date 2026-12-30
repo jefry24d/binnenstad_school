@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventaris Kambing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
+</head>
+<body>
+    <h2>INVENTARIS KAMBING BINNENSTAD</h2>
+    <a href="/dashboard">Kembali ke Dashboard</a>
+    <br><br>
+
+    {% if pesan %}
+        <p style="color: green;"><b>{{ pesan }}</b></p>
+    {% endif %}
+
+    <!-- BAGIAN 1: TAMBAH STOK BARANG -->
+    <h3>Tambah Stok Barang</h3>
+    <form method="POST">
+        <input type="hidden" name="aksi" value="tambah_stok">
+        Nama Barang: <input type="text" name="nama_barang" placeholder="Contoh: SPIDOL PAPAN" required>
+        Jumlah: <input type="number" name="jumlah" min="1" required>
+        <button type="submit">Tambah Stok</button>
+    </form>
+
+    <hr>
+
+    <!-- BAGIAN 2: TABEL STOK + AMBIL / PINJAM BARANG -->
+    <h3>Daftar Barang (Ambil / Pinjam)</h3>
+    {% if db_inv %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Nama Barang</th>
+                <th>Sisa Stok</th>
+                <th>Sedang Dipinjam</th>
+                <th>Aksi Cepat</th>
+            </tr>
+            {% for barang, info in db_inv.items() %}
+            <tr>
+                <td><b>{{ barang }}</b></td>
+                <td>{{ info.stok }}</td>
+                <td>{{ info.dipinjam }}</td>
+                <td>
+                    {% if info.stok > 0 %}
+                        <!-- Form Ambil Barang -->
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="aksi" value="ambil_barang">
+                            <input type="hidden" name="nama_barang" value="{{ barang }}">
+                            <input type="number" name="jumlah" min="1" max="{{ info.stok }}" value="1" style="width: 50px;" required>
+                            <button type="submit">Ambil</button>
+                        </form>
+                        |
+                        <!-- Form Pinjam Barang -->
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="aksi" value="pinjam_barang">
+                            <input type="hidden" name="nama_barang" value="{{ barang }}">
+                            <input type="number" name="jumlah" min="1" max="{{ info.stok }}" value="1" style="width: 50px;" required>
+                            <button type="submit">Pinjam</button>
+                        </form>
+                    {% else %}
+                        <span style="color: red;">Stok Habis wok!</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Belum ada barang di gudang mbing! 🐏</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Tanggungan Pinjaman Kamu ({{ username.upper() }})</h3>
+    {% if pinjem_aktif %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Nama Barang</th>
+                <th>Qty</th>
+                <th>Waktu Pinjam</th>
+                <th>Aksi</th>
+            </tr>
+            {% for item in pinjem_aktif %}
+            <tr>
+                <td><b>{{ item.nama_barang }}</b></td>
+                <td>{{ item.jumlah }}</td>
+                <td>{{ item.waktu_pinjem }}</td>
+                <td>
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="aksi" value="kembalikan_barang">
+                        <input type="hidden" name="nama_barang" value="{{ item.nama_barang }}">
+                        <input type="hidden" name="waktu_pinjem" value="{{ item.waktu_pinjem }}">
+                        <button type="submit">Kembalikan</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p style="color: green;">Bersih mbing! Lu gak punya tanggungan pinjaman barang! 🐐</p>
+    {% endif %}
+</body>
+</html>

@@ -64,7 +64,20 @@
         "bio": "santun, sopan dan ceria, jangan lupa berikan \"glimlach\" \ud83d\ude0a",
         "email": "lucas12@binnenstad.gmail.com",
         "ig": "lucasJans12",
-        "role": "teacher"
+        "role": "teacher",
+        "barang_diambil": {
+            "SPIDOL PAPAN": 1
+        },
+        "log_pinjem": [
+            {
+                "nama_barang": "LCD-PROYEKTOR",
+                "jumlah": 1,
+                "waktu_pinjem": "2026-12-25 14:58:33",
+                "waktu_balik": "-",
+                "status": "DIKEMBALIKAN",
+                "waktu_kembali": "2026-12-25 14:58:37"
+            }
+        ]
     },
     "willem99": {
         "password": "f872bb77f0511d99bd6176648b47d58ffc58c564b83c3910e371179e83ece712",
@@ -83,5 +96,15 @@
         "role": "teacher",
         "request_role": "teacher",
         "status": "status"
+    },
+    "wilsonalright": {
+        "password": "85738f8f9a7f1b04b5329c590ebcb9e425925c6d0984089c43a022de4f19c281",
+        "wa": "088245436227",
+        "bio": "selangkah lebih maju bersama binnenstad school, bersemangat, ceria, dan atraktif",
+        "email": "wilsonalr@gmail.com",
+        "ig": "-",
+        "role": "teacher",
+        "request_role": "teacher",
+        "status": "active"
     }
 }
