@@ -186,6 +186,15 @@ def profil():
         pesan=pesan
     )
 
+@app.route("/arsip-surat")
+def menu_arsip_surat():
+    if "username" not in session:
+        return redirect(url_for("login"))
+    username = session["username"]
+    db_wedhus = baca_json(FILE_BOLO)
+    role_now = db_wedhus[username].get("role", "staff")
+    return render_template("arsip_surat.html", role=role_now)
+
 @app.route("/surat-keluar", methods=["GET", "POST"])
 def kelola_surat_keluar():
     if "username" not in session:
@@ -224,7 +233,23 @@ def kelola_surat_keluar():
             catat_log(username, f"menerbitkan surat keluar nomor {nomor_surat}")
             pesan = f"surat {nomor_surat} berhasil diterbitkan (menungu ACC)"
 
-        elif aksi == "acc_surat" and role_now in ["godmode", "Schooldirecteur"]:
+    return render_template("surat_keluar.html", db_surat=db_surat, role=role_now, pesan=pesan)
+
+@app.route("/outbound-letter", methods=["GET", "POST"])
+def arsip_surat_keluar():
+    if "username" not in session:
+        return redirect(url_for("login"))
+
+    username = session["username"]
+    db_wedhus = baca_json(FILE_BOLO)
+    role_now = db_wedhus[username].get("role", "staff")
+    db_surat = baca_json(FILE_SURAT_KELUAR)
+    pesan = None
+
+    if request.method == "POST":
+        aksi = request.form.get("aksi")
+
+        if aksi == "acc_surat" and role_now in ["godmode", "Schooldirecteur"]:
             no_surat = request.form.get("no_surat")
             if no_surat in db_surat:
                 db_surat[no_surat]["status_surat"] = "APPROVED"
@@ -241,7 +266,23 @@ def kelola_surat_keluar():
                 catat_log(username, f"menghapus surat keluar nomor {no_surat}")
                 pesan = f"surat {no_surat} telah dihapus!"
 
-    return render_template("surat_keluar.html", db_surat=db_surat, role=role_now, pesan=pesan)
+    return render_template("arsip_surat_keluar.html", db_surat=db_surat, role=role_now, pesan=pesan)
+
+@app.route("/cetak-surat-keluar/<path:no_surat>")
+def cetak_surat_keluar(no_surat):
+    if "username" not in session:
+        return redirect(url_for("login"))
+    username = session["username"]
+    db_surat = baca_json(FILE_SURAT_KELUAR)
+    if no_surat not in db_surat:
+        return "Surat tidak ditemukan mbing! 🐐😌", 404
+
+    info_surat = db_surat[no_surat]
+    maanden = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+    vandaag = datetime.now()
+    tgl_belanda = f"{vandaag.day} {maanden[vandaag.month - 1]} {vandaag.year}"
+
+    return render_template("cetak_surat_keluar.html", no_surat=no_surat, info=info_surat, tgl_belanda=tgl_belanda)
 
 @app.route("/surat-masuk", methods=["GET", "POST"])
 def kelola_surat_masuk():
@@ -263,7 +304,7 @@ def kelola_surat_masuk():
             "tgl_surat": request.form["tgl_surat"].strip(),
             "diterima_tgl": request.form["diterima_tgl"].strip(),
             "perihal": request.form["perihal"].strip(),
-            "upload": request.form("upload", "-").strip(),
+            "upload": request.form.get("upload", "-").strip(),
             "penerima": username
         }
         simpan_json(FILE_SURAT_MASUK, db_masuk)

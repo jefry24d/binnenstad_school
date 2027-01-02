@@ -4,20 +4,25 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Login Page || Binnenstad School</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='/css/login.css') }}">
     </head>
     <body>
-        <h2>Login</h2>
-        <h3>Binnenstad School</h3>
-        {% if pesan %}
-            <p style="color: red;"><b>{{ pesan }}</b></p>
-        {% endif %}
+        <div class="login-box">
+            <h2>Login</h2>
+            <br>
+            <p style="color: #64748b; margin-top: -10px;">Binnenstad School</p>
+            {% if pesan %}
+                <p style="color: red;"><b>{{ pesan }}</b></p>
+            {% endif %}
 
-        <form method="POST">
-            username: <input type="text" name="username" required><br><br>
-            password: <input type="password" name="password" required><br><br>
-            <button type="submit">Masuk</button>
-        </form>
-        <p>Belum punya akun mbing? bikin dong, klik <a href="/register">disini wok!</a>
+            <form method="POST">
+                username: <input type="text" name="username" required><br><br>
+                password: <input type="password" name="password" required><br><br>
+                <button type="submit">Masuk</button>
+            </form>
+            <p style="font-size: 13px; margin-top: 18px;">
+                <p>Belum punya akun mbing? bikin dong, klik <a href="/register">disini</a> mbing!
+            </p>
+        </div>
     </body>
 </html>

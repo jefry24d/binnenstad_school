@@ -7,17 +7,24 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
     </head>
     <body>
+
+        <div class="navbar">
+            <a href="/arsip-surat">Arsip Surat</a>
+            <span class="pemisah">|</span>
+            <a href="/log">Data Aktivitas Pengguna</a>
+            <span class="pemisah">|</span>
+            <a href="/surat-keluar">Surat-Keluar</a>
+            <span class="pemisah">|</span>
+            <a href="/surat-masuk">Surat-Masuk</a>
+            <span class="pemisah">|</span>
+            <a href="/inventaris">Inventaris Kambing</a>
+            <span class="pemisah">|</span>
+            <a href="/profil">Profil</a>
+            <a href="/logout" class="logout-btn">Keluar</a>
+        </div>
+
         <h2>SISTEM ADMINISTRASI BINNENSTAD SCHOOL</h2>
-        <p>Hallo Mbing <b>{{ username.upper() }}</b> (Role: <b>{{ role }}</b>)Selamat Datang di Kantor Administrasi Sekolah kami</p>
-        <hr>
-        <h3>Menu Utama:</h3>
-        <ul>
-            <li><a href="/arsip">1. Arsip Surat</a></li>
-            <li><a href="/log">2. Data Aktivitas Pengguna</a></li>
-            <li><a href="/surat-keluar">3. Surat-Keluar</a> | <a href="/surat-masuk">3. Surat-Masuk</a></li>
-            <li><a href="/inventaris">4. Inventaris Kambing</a></li>
-            <li><a href="/profil">5. Profil</a></li>
-            <li><a href="/logout" style="color: red;">6. Keluar</a></li>
-        </ul>
+        <p>Hallo Mbing <b>{{ username.upper() }}</b> (Role: <b>{{ role }}</b>) Selamat Datang di Kantor Administrasi Sekolah kami!</p>
+
     </body>
 </html>
